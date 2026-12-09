@@ -1,0 +1,558 @@
+PASS focused review
+PASS fresh launch enters Home, not serialized login
+PASS fresh launch starts English despite saved Vietnamese preference
+PASS Made with Unity disabled
+PASS review uses no fabricated session or credentials
+PASS bundled QR decodes: milk
+PASS bundled QR decodes: A1
+PASS bundled QR decodes: A2
+PASS bundled QR decodes: A
+PASS bundled QR decodes: B
+PASS bundled QR decodes: C
+PASS bilingual PDF bundled
+PASS En-light Home guide heading
+PASS En-light original Today tasks heading restored
+PASS En-light original streak visible
+PASS En-light guide follows Today tasks
+PASS En-light Home text fits: Hello, Justin
+PASS En-light Home text fits: Warehouse operator
+PASS En-light Home text fits: Offline
+PASS En-light Home text fits: Go online
+PASS En-light Home text fits: Activity streak unavailable
+PASS En-light Home text fits: Mon
+PASS En-light Home text fits: Tue
+PASS En-light Home text fits: Wed
+PASS En-light Home text fits: Thu
+PASS En-light Home text fits: Fri
+PASS En-light Home text fits: Sat
+PASS En-light Home text fits: Sun
+PASS En-light Home text fits: <b>You are doing well!</b> Take it one task at a time.
+PASS En-light Home text fits: Day counts after 1 minute online · Taiwan
+PASS En-light Home text fits: Quick actions
+PASS En-light Home text fits: Inbound / Outbound
+PASS En-light Home text fits: Check inventory
+PASS En-light Home text fits: Tasks
+PASS En-light Home text fits: Report issue
+PASS En-light Home text fits: Today's tasks
+PASS En-light Home text fits: LATEST TASK
+PASS En-light Home text fits: Roompresent · A1 → B, A2 → C
+PASS En-light Home text fits: TEST MISSION · A1 ○   A2 ○
+PASS En-light Home text fits: View task
+PASS En-light Home text fits: User guide
+PASS En-light Home text fits: Get started with Jarvis
+PASS En-light Home text fits: Step-by-step help, product codes and QR points A, B, C.
+PASS En-light Home text fits: Open guide & QR codes
+PASS En-light guide button routes correctly
+PASS En-light native guide owns the route
+PASS En-light all six codes visible in scroll content
+PASS En-light guide account visible
+PASS En-light guide password visible
+PASS En-light employee sign in route opens without submitting credentials
+PASS En-light guide text fits: User guide
+PASS En-light guide text fits: Guide language
+PASS En-light guide text fits: EN
+PASS En-light guide text fits: VI
+PASS En-light guide text fits: Ready to use Jarvis
+PASS En-light guide text fits: Explore the features from Home. Your QR codes and setup instructions are always available here.
+PASS En-light guide text fits: Open tasks
+PASS En-light guide text fits: Scan code
+PASS En-light guide text fits: Employee sign in
+PASS En-light guide text fits: Open Profile > Connect employee account, or use the button below. Enter the account and password, then select Sign in.
+PASS En-light guide text fits: Account: admin
+PASS En-light guide text fits: Password: 123456
+PASS En-light guide text fits: Open sign in
+PASS En-light guide text fits: Your 6 QR codes
+PASS En-light guide text fits: Tap a code to enlarge it. Print the QR codes or display them on another screen for the phone camera to scan.
+PASS En-light guide text fits: Milk
+PASS En-light guide text fits: Location B · Quantity 1
+PASS En-light guide text fits: A1
+PASS En-light guide text fits: Deliver to B · Quantity 1
+PASS En-light guide text fits: A2
+PASS En-light guide text fits: Deliver to C · Quantity 1
+PASS En-light guide text fits: A
+PASS En-light guide text fits: Start table · Align the AR map
+PASS En-light guide text fits: B
+PASS En-light guide text fits: Left shelf · A1 delivery point
+PASS En-light guide text fits: C
+PASS En-light guide text fits: Right shelf · A2 delivery point
+PASS En-light guide text fits: Save guide PDF · EN / VI
+PASS En-light guide text fits: How to use Jarvis
+PASS En-light guide text fits: 01
+PASS En-light guide text fits: Prepare the codes and locations
+PASS En-light guide text fits: Place A at the start table, B at the left shelf and C at the right shelf to match the registered room. Keep the markers fixed when reusing saved alignment.
+PASS En-light guide text fits: 02
+PASS En-light guide text fits: Scan the products
+PASS En-light guide text fits: Open Scan code to read Milk, A1 or A2. Each product has a quantity of 1; Milk is at B. Choose Scan next to read another code.
+PASS En-light guide text fits: 03
+PASS En-light guide text fits: Start the task and AR
+PASS En-light guide text fits: In Tasks, open #00001 and start. Scan A1 and A2, then scan A to align the room. Follow the route, deliver A1 to B and A2 to C, and confirm each delivery. Their stock locations update when the task is complete.
+PASS En-light guide text fits: 04
+PASS En-light guide text fits: Ask Jarvis and use the tools
+PASS En-light guide text fits: Open Jarvis while using AR to ask about the task. Tools gives access to inventory, inbound/outbound and Excel export. Online AI uses a connected employee account.
+PASS En-light guide text fits: Resetting a task clears delivery progress and keeps map alignment. Scanning these QR codes alone does not register a different room.
+PASS En-light correct enlarged QR 0
+PASS En-light correct enlarged QR 1
+PASS En-light correct enlarged QR 2
+PASS En-light correct enlarged QR 3
+PASS En-light correct enlarged QR 4
+PASS En-light correct enlarged QR 5
+PASS En-light guide large text text fits: User guide
+PASS En-light guide large text text fits: Guide language
+PASS En-light guide large text text fits: EN
+PASS En-light guide large text text fits: VI
+PASS En-light guide large text text fits: Ready to use Jarvis
+PASS En-light guide large text text fits: Explore the features from Home. Your QR codes and setup instructions are always available here.
+PASS En-light guide large text text fits: Open tasks
+PASS En-light guide large text text fits: Scan code
+PASS En-light guide large text text fits: Employee sign in
+PASS En-light guide large text text fits: Open Profile > Connect employee account, or use the button below. Enter the account and password, then select Sign in.
+PASS En-light guide large text text fits: Account: admin
+PASS En-light guide large text text fits: Password: 123456
+PASS En-light guide large text text fits: Open sign in
+PASS En-light guide large text text fits: Your 6 QR codes
+PASS En-light guide large text text fits: Tap a code to enlarge it. Print the QR codes or display them on another screen for the phone camera to scan.
+PASS En-light guide large text text fits: Milk
+PASS En-light guide large text text fits: Location B · Quantity 1
+PASS En-light guide large text text fits: A1
+PASS En-light guide large text text fits: Deliver to B · Quantity 1
+PASS En-light guide large text text fits: A2
+PASS En-light guide large text text fits: Deliver to C · Quantity 1
+PASS En-light guide large text text fits: A
+PASS En-light guide large text text fits: Start table · Align the AR map
+PASS En-light guide large text text fits: B
+PASS En-light guide large text text fits: Left shelf · A1 delivery point
+PASS En-light guide large text text fits: C
+PASS En-light guide large text text fits: Right shelf · A2 delivery point
+PASS En-light guide large text text fits: Save guide PDF · EN / VI
+PASS En-light guide large text text fits: How to use Jarvis
+PASS En-light guide large text text fits: 01
+PASS En-light guide large text text fits: Prepare the codes and locations
+PASS En-light guide large text text fits: Place A at the start table, B at the left shelf and C at the right shelf to match the registered room. Keep the markers fixed when reusing saved alignment.
+PASS En-light guide large text text fits: 02
+PASS En-light guide large text text fits: Scan the products
+PASS En-light guide large text text fits: Open Scan code to read Milk, A1 or A2. Each product has a quantity of 1; Milk is at B. Choose Scan next to read another code.
+PASS En-light guide large text text fits: 03
+PASS En-light guide large text text fits: Start the task and AR
+PASS En-light guide large text text fits: In Tasks, open #00001 and start. Scan A1 and A2, then scan A to align the room. Follow the route, deliver A1 to B and A2 to C, and confirm each delivery. Their stock locations update when the task is complete.
+PASS En-light guide large text text fits: 04
+PASS En-light guide large text text fits: Ask Jarvis and use the tools
+PASS En-light guide large text text fits: Open Jarvis while using AR to ask about the task. Tools gives access to inventory, inbound/outbound and Excel export. Online AI uses a connected employee account.
+PASS En-light guide large text text fits: Resetting a task clears delivery progress and keeps map alignment. Scanning these QR codes alone does not register a different room.
+PASS En-light existing feature reachable: prototype:tools
+PASS En-light existing feature reachable: 48:244
+PASS En-light existing feature reachable: 5:780
+PASS En-light existing feature reachable: 5:331
+PASS En-light existing feature reachable: 215:2
+PASS En-light existing feature reachable: prototype:transactions
+PASS En-light existing feature reachable: 5:1216
+PASS En-dark Home guide heading
+PASS En-dark original Today tasks heading restored
+PASS En-dark original streak visible
+PASS En-dark guide follows Today tasks
+PASS En-dark Home text fits: Hello, Justin
+PASS En-dark Home text fits: Warehouse operator
+PASS En-dark Home text fits: Offline
+PASS En-dark Home text fits: Go online
+PASS En-dark Home text fits: Activity streak unavailable
+PASS En-dark Home text fits: Mon
+PASS En-dark Home text fits: Tue
+PASS En-dark Home text fits: Wed
+PASS En-dark Home text fits: Thu
+PASS En-dark Home text fits: Fri
+PASS En-dark Home text fits: Sat
+PASS En-dark Home text fits: Sun
+PASS En-dark Home text fits: <b>You are doing well!</b> Take it one task at a time.
+PASS En-dark Home text fits: Day counts after 1 minute online · Taiwan
+PASS En-dark Home text fits: Quick actions
+PASS En-dark Home text fits: Inbound / Outbound
+PASS En-dark Home text fits: Check inventory
+PASS En-dark Home text fits: Tasks
+PASS En-dark Home text fits: Report issue
+PASS En-dark Home text fits: Today's tasks
+PASS En-dark Home text fits: LATEST TASK
+PASS En-dark Home text fits: Roompresent · A1 → B, A2 → C
+PASS En-dark Home text fits: TEST MISSION · A1 ○   A2 ○
+PASS En-dark Home text fits: View task
+PASS En-dark Home text fits: User guide
+PASS En-dark Home text fits: Get started with Jarvis
+PASS En-dark Home text fits: Step-by-step help, product codes and QR points A, B, C.
+PASS En-dark Home text fits: Open guide & QR codes
+PASS En-dark guide button routes correctly
+PASS En-dark native guide owns the route
+PASS En-dark all six codes visible in scroll content
+PASS En-dark guide account visible
+PASS En-dark guide password visible
+PASS En-dark employee sign in route opens without submitting credentials
+PASS En-dark guide text fits: User guide
+PASS En-dark guide text fits: Guide language
+PASS En-dark guide text fits: EN
+PASS En-dark guide text fits: VI
+PASS En-dark guide text fits: Ready to use Jarvis
+PASS En-dark guide text fits: Explore the features from Home. Your QR codes and setup instructions are always available here.
+PASS En-dark guide text fits: Open tasks
+PASS En-dark guide text fits: Scan code
+PASS En-dark guide text fits: Employee sign in
+PASS En-dark guide text fits: Open Profile > Connect employee account, or use the button below. Enter the account and password, then select Sign in.
+PASS En-dark guide text fits: Account: admin
+PASS En-dark guide text fits: Password: 123456
+PASS En-dark guide text fits: Open sign in
+PASS En-dark guide text fits: Your 6 QR codes
+PASS En-dark guide text fits: Tap a code to enlarge it. Print the QR codes or display them on another screen for the phone camera to scan.
+PASS En-dark guide text fits: Milk
+PASS En-dark guide text fits: Location B · Quantity 1
+PASS En-dark guide text fits: A1
+PASS En-dark guide text fits: Deliver to B · Quantity 1
+PASS En-dark guide text fits: A2
+PASS En-dark guide text fits: Deliver to C · Quantity 1
+PASS En-dark guide text fits: A
+PASS En-dark guide text fits: Start table · Align the AR map
+PASS En-dark guide text fits: B
+PASS En-dark guide text fits: Left shelf · A1 delivery point
+PASS En-dark guide text fits: C
+PASS En-dark guide text fits: Right shelf · A2 delivery point
+PASS En-dark guide text fits: Save guide PDF · EN / VI
+PASS En-dark guide text fits: How to use Jarvis
+PASS En-dark guide text fits: 01
+PASS En-dark guide text fits: Prepare the codes and locations
+PASS En-dark guide text fits: Place A at the start table, B at the left shelf and C at the right shelf to match the registered room. Keep the markers fixed when reusing saved alignment.
+PASS En-dark guide text fits: 02
+PASS En-dark guide text fits: Scan the products
+PASS En-dark guide text fits: Open Scan code to read Milk, A1 or A2. Each product has a quantity of 1; Milk is at B. Choose Scan next to read another code.
+PASS En-dark guide text fits: 03
+PASS En-dark guide text fits: Start the task and AR
+PASS En-dark guide text fits: In Tasks, open #00001 and start. Scan A1 and A2, then scan A to align the room. Follow the route, deliver A1 to B and A2 to C, and confirm each delivery. Their stock locations update when the task is complete.
+PASS En-dark guide text fits: 04
+PASS En-dark guide text fits: Ask Jarvis and use the tools
+PASS En-dark guide text fits: Open Jarvis while using AR to ask about the task. Tools gives access to inventory, inbound/outbound and Excel export. Online AI uses a connected employee account.
+PASS En-dark guide text fits: Resetting a task clears delivery progress and keeps map alignment. Scanning these QR codes alone does not register a different room.
+PASS En-dark correct enlarged QR 0
+PASS En-dark correct enlarged QR 1
+PASS En-dark correct enlarged QR 2
+PASS En-dark correct enlarged QR 3
+PASS En-dark correct enlarged QR 4
+PASS En-dark correct enlarged QR 5
+PASS En-dark guide large text text fits: User guide
+PASS En-dark guide large text text fits: Guide language
+PASS En-dark guide large text text fits: EN
+PASS En-dark guide large text text fits: VI
+PASS En-dark guide large text text fits: Ready to use Jarvis
+PASS En-dark guide large text text fits: Explore the features from Home. Your QR codes and setup instructions are always available here.
+PASS En-dark guide large text text fits: Open tasks
+PASS En-dark guide large text text fits: Scan code
+PASS En-dark guide large text text fits: Employee sign in
+PASS En-dark guide large text text fits: Open Profile > Connect employee account, or use the button below. Enter the account and password, then select Sign in.
+PASS En-dark guide large text text fits: Account: admin
+PASS En-dark guide large text text fits: Password: 123456
+PASS En-dark guide large text text fits: Open sign in
+PASS En-dark guide large text text fits: Your 6 QR codes
+PASS En-dark guide large text text fits: Tap a code to enlarge it. Print the QR codes or display them on another screen for the phone camera to scan.
+PASS En-dark guide large text text fits: Milk
+PASS En-dark guide large text text fits: Location B · Quantity 1
+PASS En-dark guide large text text fits: A1
+PASS En-dark guide large text text fits: Deliver to B · Quantity 1
+PASS En-dark guide large text text fits: A2
+PASS En-dark guide large text text fits: Deliver to C · Quantity 1
+PASS En-dark guide large text text fits: A
+PASS En-dark guide large text text fits: Start table · Align the AR map
+PASS En-dark guide large text text fits: B
+PASS En-dark guide large text text fits: Left shelf · A1 delivery point
+PASS En-dark guide large text text fits: C
+PASS En-dark guide large text text fits: Right shelf · A2 delivery point
+PASS En-dark guide large text text fits: Save guide PDF · EN / VI
+PASS En-dark guide large text text fits: How to use Jarvis
+PASS En-dark guide large text text fits: 01
+PASS En-dark guide large text text fits: Prepare the codes and locations
+PASS En-dark guide large text text fits: Place A at the start table, B at the left shelf and C at the right shelf to match the registered room. Keep the markers fixed when reusing saved alignment.
+PASS En-dark guide large text text fits: 02
+PASS En-dark guide large text text fits: Scan the products
+PASS En-dark guide large text text fits: Open Scan code to read Milk, A1 or A2. Each product has a quantity of 1; Milk is at B. Choose Scan next to read another code.
+PASS En-dark guide large text text fits: 03
+PASS En-dark guide large text text fits: Start the task and AR
+PASS En-dark guide large text text fits: In Tasks, open #00001 and start. Scan A1 and A2, then scan A to align the room. Follow the route, deliver A1 to B and A2 to C, and confirm each delivery. Their stock locations update when the task is complete.
+PASS En-dark guide large text text fits: 04
+PASS En-dark guide large text text fits: Ask Jarvis and use the tools
+PASS En-dark guide large text text fits: Open Jarvis while using AR to ask about the task. Tools gives access to inventory, inbound/outbound and Excel export. Online AI uses a connected employee account.
+PASS En-dark guide large text text fits: Resetting a task clears delivery progress and keeps map alignment. Scanning these QR codes alone does not register a different room.
+PASS En-dark existing feature reachable: prototype:tools
+PASS En-dark existing feature reachable: 48:244
+PASS En-dark existing feature reachable: 5:780
+PASS En-dark existing feature reachable: 5:331
+PASS En-dark existing feature reachable: 215:2
+PASS En-dark existing feature reachable: prototype:transactions
+PASS En-dark existing feature reachable: 5:1216
+PASS Vi-light Home guide heading
+PASS Vi-light original Today tasks heading restored
+PASS Vi-light original streak visible
+PASS Vi-light guide follows Today tasks
+PASS Vi-light Home text fits: Xin chào, Justin
+PASS Vi-light Home text fits: Nhân viên vận hành
+PASS Vi-light Home text fits: Ngoại tuyến
+PASS Vi-light Home text fits: Bật trực tuyến
+PASS Vi-light Home text fits: Chưa có dữ liệu chuỗi hoạt động
+PASS Vi-light Home text fits: T2
+PASS Vi-light Home text fits: T3
+PASS Vi-light Home text fits: T4
+PASS Vi-light Home text fits: T5
+PASS Vi-light Home text fits: T6
+PASS Vi-light Home text fits: T7
+PASS Vi-light Home text fits: CN
+PASS Vi-light Home text fits: <b>Bạn đang làm rất tốt!</b> Cứ bình tĩnh, từng việc một nhé.
+PASS Vi-light Home text fits: Tính ngày khi Online đủ 1 phút · Đài Loan
+PASS Vi-light Home text fits: Phím tắt nhanh
+PASS Vi-light Home text fits: Nhập / Xuất kho
+PASS Vi-light Home text fits: Tra tồn kho
+PASS Vi-light Home text fits: Nhiệm vụ
+PASS Vi-light Home text fits: Báo cáo sự cố
+PASS Vi-light Home text fits: Nhiệm vụ hôm nay
+PASS Vi-light Home text fits: NHIỆM VỤ GẦN NHẤT
+PASS Vi-light Home text fits: Roompresent · A1 → B, A2 → C
+PASS Vi-light Home text fits: NHIỆM VỤ THỬ · A1 ○   A2 ○
+PASS Vi-light Home text fits: Xem nhiệm vụ
+PASS Vi-light Home text fits: Hướng dẫn sử dụng
+PASS Vi-light Home text fits: Bắt đầu cùng Jarvis
+PASS Vi-light Home text fits: Các bước sử dụng, mã sản phẩm và QR A, B, C.
+PASS Vi-light Home text fits: Mở hướng dẫn & mã QR
+PASS Vi-light guide button routes correctly
+PASS Vi-light native guide owns the route
+PASS Vi-light all six codes visible in scroll content
+PASS Vi-light guide account visible
+PASS Vi-light guide password visible
+PASS Vi-light employee sign in route opens without submitting credentials
+PASS Vi-light guide text fits: Hướng dẫn sử dụng
+PASS Vi-light guide text fits: Ngôn ngữ hướng dẫn
+PASS Vi-light guide text fits: EN
+PASS Vi-light guide text fits: VI
+PASS Vi-light guide text fits: Sẵn sàng cùng Jarvis
+PASS Vi-light guide text fits: Mở các tính năng ngay từ Trang chủ. Bộ QR và hướng dẫn luôn có sẵn tại đây.
+PASS Vi-light guide text fits: Mở nhiệm vụ
+PASS Vi-light guide text fits: Quét mã
+PASS Vi-light guide text fits: Đăng nhập tài khoản nhân viên
+PASS Vi-light guide text fits: Mở Hồ sơ > Kết nối tài khoản nhân viên, hoặc bấm nút bên dưới. Nhập tài khoản và mật khẩu, rồi chọn Đăng nhập.
+PASS Vi-light guide text fits: Tài khoản: admin
+PASS Vi-light guide text fits: Mật khẩu: 123456
+PASS Vi-light guide text fits: Mở đăng nhập
+PASS Vi-light guide text fits: Bộ 6 mã QR
+PASS Vi-light guide text fits: Bấm mã để phóng to. Dùng bản in hoặc màn hình thứ hai để camera điện thoại quét mã.
+PASS Vi-light guide text fits: Sữa
+PASS Vi-light guide text fits: Vị trí B · Số lượng 1
+PASS Vi-light guide text fits: A1
+PASS Vi-light guide text fits: Giao tới B · Số lượng 1
+PASS Vi-light guide text fits: A2
+PASS Vi-light guide text fits: Giao tới C · Số lượng 1
+PASS Vi-light guide text fits: A
+PASS Vi-light guide text fits: Bàn xuất phát · Căn bản đồ AR
+PASS Vi-light guide text fits: B
+PASS Vi-light guide text fits: Kệ trái · Điểm giao A1
+PASS Vi-light guide text fits: C
+PASS Vi-light guide text fits: Kệ phải · Điểm giao A2
+PASS Vi-light guide text fits: Lưu hướng dẫn PDF · VI / EN
+PASS Vi-light guide text fits: Cách sử dụng
+PASS Vi-light guide text fits: 01
+PASS Vi-light guide text fits: Chuẩn bị mã và vị trí
+PASS Vi-light guide text fits: Đặt QR A tại bàn xuất phát, B ở kệ trái, C ở kệ phải theo bản đồ đã căn. Giữ cố định các mốc khi dùng lại bản căn đã lưu.
+PASS Vi-light guide text fits: 02
+PASS Vi-light guide text fits: Quét sản phẩm
+PASS Vi-light guide text fits: Mở Quét mã để đọc sữa, A1 hoặc A2. Mỗi sản phẩm có số lượng 1; sữa ở B. Chọn Quét tiếp để đọc mã khác.
+PASS Vi-light guide text fits: 03
+PASS Vi-light guide text fits: Bắt đầu nhiệm vụ và AR
+PASS Vi-light guide text fits: Trong Nhiệm vụ, mở #00001 và bắt đầu. Quét A1, A2 rồi QR A để căn vị trí. Theo đường đi, giao A1 tới B và A2 tới C; xác nhận tại từng điểm. Vị trí hai vở cập nhật khi hoàn thành nhiệm vụ.
+PASS Vi-light guide text fits: 04
+PASS Vi-light guide text fits: Hỏi Jarvis và dùng công cụ
+PASS Vi-light guide text fits: Có thể mở Jarvis ngay khi dùng AR để hỏi về nhiệm vụ. Từ Công cụ, mở tồn kho, nhập/xuất kho và xuất Excel. AI trực tuyến dùng tài khoản nhân viên đã kết nối.
+PASS Vi-light guide text fits: Reset nhiệm vụ chỉ đặt lại tiến độ giao; giữ bản căn bản đồ. Chỉ quét QR không tự căn được một phòng khác.
+PASS Vi-light correct enlarged QR 0
+PASS Vi-light correct enlarged QR 1
+PASS Vi-light correct enlarged QR 2
+PASS Vi-light correct enlarged QR 3
+PASS Vi-light correct enlarged QR 4
+PASS Vi-light correct enlarged QR 5
+PASS Vi-light guide large text text fits: Hướng dẫn sử dụng
+PASS Vi-light guide large text text fits: Ngôn ngữ hướng dẫn
+PASS Vi-light guide large text text fits: EN
+PASS Vi-light guide large text text fits: VI
+PASS Vi-light guide large text text fits: Sẵn sàng cùng Jarvis
+PASS Vi-light guide large text text fits: Mở các tính năng ngay từ Trang chủ. Bộ QR và hướng dẫn luôn có sẵn tại đây.
+PASS Vi-light guide large text text fits: Mở nhiệm vụ
+PASS Vi-light guide large text text fits: Quét mã
+PASS Vi-light guide large text text fits: Đăng nhập tài khoản nhân viên
+PASS Vi-light guide large text text fits: Mở Hồ sơ > Kết nối tài khoản nhân viên, hoặc bấm nút bên dưới. Nhập tài khoản và mật khẩu, rồi chọn Đăng nhập.
+PASS Vi-light guide large text text fits: Tài khoản: admin
+PASS Vi-light guide large text text fits: Mật khẩu: 123456
+PASS Vi-light guide large text text fits: Mở đăng nhập
+PASS Vi-light guide large text text fits: Bộ 6 mã QR
+PASS Vi-light guide large text text fits: Bấm mã để phóng to. Dùng bản in hoặc màn hình thứ hai để camera điện thoại quét mã.
+PASS Vi-light guide large text text fits: Sữa
+PASS Vi-light guide large text text fits: Vị trí B · Số lượng 1
+PASS Vi-light guide large text text fits: A1
+PASS Vi-light guide large text text fits: Giao tới B · Số lượng 1
+PASS Vi-light guide large text text fits: A2
+PASS Vi-light guide large text text fits: Giao tới C · Số lượng 1
+PASS Vi-light guide large text text fits: A
+PASS Vi-light guide large text text fits: Bàn xuất phát · Căn bản đồ AR
+PASS Vi-light guide large text text fits: B
+PASS Vi-light guide large text text fits: Kệ trái · Điểm giao A1
+PASS Vi-light guide large text text fits: C
+PASS Vi-light guide large text text fits: Kệ phải · Điểm giao A2
+PASS Vi-light guide large text text fits: Lưu hướng dẫn PDF · VI / EN
+PASS Vi-light guide large text text fits: Cách sử dụng
+PASS Vi-light guide large text text fits: 01
+PASS Vi-light guide large text text fits: Chuẩn bị mã và vị trí
+PASS Vi-light guide large text text fits: Đặt QR A tại bàn xuất phát, B ở kệ trái, C ở kệ phải theo bản đồ đã căn. Giữ cố định các mốc khi dùng lại bản căn đã lưu.
+PASS Vi-light guide large text text fits: 02
+PASS Vi-light guide large text text fits: Quét sản phẩm
+PASS Vi-light guide large text text fits: Mở Quét mã để đọc sữa, A1 hoặc A2. Mỗi sản phẩm có số lượng 1; sữa ở B. Chọn Quét tiếp để đọc mã khác.
+PASS Vi-light guide large text text fits: 03
+PASS Vi-light guide large text text fits: Bắt đầu nhiệm vụ và AR
+PASS Vi-light guide large text text fits: Trong Nhiệm vụ, mở #00001 và bắt đầu. Quét A1, A2 rồi QR A để căn vị trí. Theo đường đi, giao A1 tới B và A2 tới C; xác nhận tại từng điểm. Vị trí hai vở cập nhật khi hoàn thành nhiệm vụ.
+PASS Vi-light guide large text text fits: 04
+PASS Vi-light guide large text text fits: Hỏi Jarvis và dùng công cụ
+PASS Vi-light guide large text text fits: Có thể mở Jarvis ngay khi dùng AR để hỏi về nhiệm vụ. Từ Công cụ, mở tồn kho, nhập/xuất kho và xuất Excel. AI trực tuyến dùng tài khoản nhân viên đã kết nối.
+PASS Vi-light guide large text text fits: Reset nhiệm vụ chỉ đặt lại tiến độ giao; giữ bản căn bản đồ. Chỉ quét QR không tự căn được một phòng khác.
+PASS Vi-light existing feature reachable: prototype:tools
+PASS Vi-light existing feature reachable: 48:244
+PASS Vi-light existing feature reachable: 5:780
+PASS Vi-light existing feature reachable: 5:331
+PASS Vi-light existing feature reachable: 215:2
+PASS Vi-light existing feature reachable: prototype:transactions
+PASS Vi-light existing feature reachable: 5:1216
+PASS Vi-dark Home guide heading
+PASS Vi-dark original Today tasks heading restored
+PASS Vi-dark original streak visible
+PASS Vi-dark guide follows Today tasks
+PASS Vi-dark Home text fits: Xin chào, Justin
+PASS Vi-dark Home text fits: Nhân viên vận hành
+PASS Vi-dark Home text fits: Ngoại tuyến
+PASS Vi-dark Home text fits: Bật trực tuyến
+PASS Vi-dark Home text fits: Chưa có dữ liệu chuỗi hoạt động
+PASS Vi-dark Home text fits: T2
+PASS Vi-dark Home text fits: T3
+PASS Vi-dark Home text fits: T4
+PASS Vi-dark Home text fits: T5
+PASS Vi-dark Home text fits: T6
+PASS Vi-dark Home text fits: T7
+PASS Vi-dark Home text fits: CN
+PASS Vi-dark Home text fits: <b>Bạn đang làm rất tốt!</b> Cứ bình tĩnh, từng việc một nhé.
+PASS Vi-dark Home text fits: Tính ngày khi Online đủ 1 phút · Đài Loan
+PASS Vi-dark Home text fits: Phím tắt nhanh
+PASS Vi-dark Home text fits: Nhập / Xuất kho
+PASS Vi-dark Home text fits: Tra tồn kho
+PASS Vi-dark Home text fits: Nhiệm vụ
+PASS Vi-dark Home text fits: Báo cáo sự cố
+PASS Vi-dark Home text fits: Nhiệm vụ hôm nay
+PASS Vi-dark Home text fits: NHIỆM VỤ GẦN NHẤT
+PASS Vi-dark Home text fits: Roompresent · A1 → B, A2 → C
+PASS Vi-dark Home text fits: NHIỆM VỤ THỬ · A1 ○   A2 ○
+PASS Vi-dark Home text fits: Xem nhiệm vụ
+PASS Vi-dark Home text fits: Hướng dẫn sử dụng
+PASS Vi-dark Home text fits: Bắt đầu cùng Jarvis
+PASS Vi-dark Home text fits: Các bước sử dụng, mã sản phẩm và QR A, B, C.
+PASS Vi-dark Home text fits: Mở hướng dẫn & mã QR
+PASS Vi-dark guide button routes correctly
+PASS Vi-dark native guide owns the route
+PASS Vi-dark all six codes visible in scroll content
+PASS Vi-dark guide account visible
+PASS Vi-dark guide password visible
+PASS Vi-dark employee sign in route opens without submitting credentials
+PASS Vi-dark guide text fits: Hướng dẫn sử dụng
+PASS Vi-dark guide text fits: Ngôn ngữ hướng dẫn
+PASS Vi-dark guide text fits: EN
+PASS Vi-dark guide text fits: VI
+PASS Vi-dark guide text fits: Sẵn sàng cùng Jarvis
+PASS Vi-dark guide text fits: Mở các tính năng ngay từ Trang chủ. Bộ QR và hướng dẫn luôn có sẵn tại đây.
+PASS Vi-dark guide text fits: Mở nhiệm vụ
+PASS Vi-dark guide text fits: Quét mã
+PASS Vi-dark guide text fits: Đăng nhập tài khoản nhân viên
+PASS Vi-dark guide text fits: Mở Hồ sơ > Kết nối tài khoản nhân viên, hoặc bấm nút bên dưới. Nhập tài khoản và mật khẩu, rồi chọn Đăng nhập.
+PASS Vi-dark guide text fits: Tài khoản: admin
+PASS Vi-dark guide text fits: Mật khẩu: 123456
+PASS Vi-dark guide text fits: Mở đăng nhập
+PASS Vi-dark guide text fits: Bộ 6 mã QR
+PASS Vi-dark guide text fits: Bấm mã để phóng to. Dùng bản in hoặc màn hình thứ hai để camera điện thoại quét mã.
+PASS Vi-dark guide text fits: Sữa
+PASS Vi-dark guide text fits: Vị trí B · Số lượng 1
+PASS Vi-dark guide text fits: A1
+PASS Vi-dark guide text fits: Giao tới B · Số lượng 1
+PASS Vi-dark guide text fits: A2
+PASS Vi-dark guide text fits: Giao tới C · Số lượng 1
+PASS Vi-dark guide text fits: A
+PASS Vi-dark guide text fits: Bàn xuất phát · Căn bản đồ AR
+PASS Vi-dark guide text fits: B
+PASS Vi-dark guide text fits: Kệ trái · Điểm giao A1
+PASS Vi-dark guide text fits: C
+PASS Vi-dark guide text fits: Kệ phải · Điểm giao A2
+PASS Vi-dark guide text fits: Lưu hướng dẫn PDF · VI / EN
+PASS Vi-dark guide text fits: Cách sử dụng
+PASS Vi-dark guide text fits: 01
+PASS Vi-dark guide text fits: Chuẩn bị mã và vị trí
+PASS Vi-dark guide text fits: Đặt QR A tại bàn xuất phát, B ở kệ trái, C ở kệ phải theo bản đồ đã căn. Giữ cố định các mốc khi dùng lại bản căn đã lưu.
+PASS Vi-dark guide text fits: 02
+PASS Vi-dark guide text fits: Quét sản phẩm
+PASS Vi-dark guide text fits: Mở Quét mã để đọc sữa, A1 hoặc A2. Mỗi sản phẩm có số lượng 1; sữa ở B. Chọn Quét tiếp để đọc mã khác.
+PASS Vi-dark guide text fits: 03
+PASS Vi-dark guide text fits: Bắt đầu nhiệm vụ và AR
+PASS Vi-dark guide text fits: Trong Nhiệm vụ, mở #00001 và bắt đầu. Quét A1, A2 rồi QR A để căn vị trí. Theo đường đi, giao A1 tới B và A2 tới C; xác nhận tại từng điểm. Vị trí hai vở cập nhật khi hoàn thành nhiệm vụ.
+PASS Vi-dark guide text fits: 04
+PASS Vi-dark guide text fits: Hỏi Jarvis và dùng công cụ
+PASS Vi-dark guide text fits: Có thể mở Jarvis ngay khi dùng AR để hỏi về nhiệm vụ. Từ Công cụ, mở tồn kho, nhập/xuất kho và xuất Excel. AI trực tuyến dùng tài khoản nhân viên đã kết nối.
+PASS Vi-dark guide text fits: Reset nhiệm vụ chỉ đặt lại tiến độ giao; giữ bản căn bản đồ. Chỉ quét QR không tự căn được một phòng khác.
+PASS Vi-dark correct enlarged QR 0
+PASS Vi-dark correct enlarged QR 1
+PASS Vi-dark correct enlarged QR 2
+PASS Vi-dark correct enlarged QR 3
+PASS Vi-dark correct enlarged QR 4
+PASS Vi-dark correct enlarged QR 5
+PASS Vi-dark guide large text text fits: Hướng dẫn sử dụng
+PASS Vi-dark guide large text text fits: Ngôn ngữ hướng dẫn
+PASS Vi-dark guide large text text fits: EN
+PASS Vi-dark guide large text text fits: VI
+PASS Vi-dark guide large text text fits: Sẵn sàng cùng Jarvis
+PASS Vi-dark guide large text text fits: Mở các tính năng ngay từ Trang chủ. Bộ QR và hướng dẫn luôn có sẵn tại đây.
+PASS Vi-dark guide large text text fits: Mở nhiệm vụ
+PASS Vi-dark guide large text text fits: Quét mã
+PASS Vi-dark guide large text text fits: Đăng nhập tài khoản nhân viên
+PASS Vi-dark guide large text text fits: Mở Hồ sơ > Kết nối tài khoản nhân viên, hoặc bấm nút bên dưới. Nhập tài khoản và mật khẩu, rồi chọn Đăng nhập.
+PASS Vi-dark guide large text text fits: Tài khoản: admin
+PASS Vi-dark guide large text text fits: Mật khẩu: 123456
+PASS Vi-dark guide large text text fits: Mở đăng nhập
+PASS Vi-dark guide large text text fits: Bộ 6 mã QR
+PASS Vi-dark guide large text text fits: Bấm mã để phóng to. Dùng bản in hoặc màn hình thứ hai để camera điện thoại quét mã.
+PASS Vi-dark guide large text text fits: Sữa
+PASS Vi-dark guide large text text fits: Vị trí B · Số lượng 1
+PASS Vi-dark guide large text text fits: A1
+PASS Vi-dark guide large text text fits: Giao tới B · Số lượng 1
+PASS Vi-dark guide large text text fits: A2
+PASS Vi-dark guide large text text fits: Giao tới C · Số lượng 1
+PASS Vi-dark guide large text text fits: A
+PASS Vi-dark guide large text text fits: Bàn xuất phát · Căn bản đồ AR
+PASS Vi-dark guide large text text fits: B
+PASS Vi-dark guide large text text fits: Kệ trái · Điểm giao A1
+PASS Vi-dark guide large text text fits: C
+PASS Vi-dark guide large text text fits: Kệ phải · Điểm giao A2
+PASS Vi-dark guide large text text fits: Lưu hướng dẫn PDF · VI / EN
+PASS Vi-dark guide large text text fits: Cách sử dụng
+PASS Vi-dark guide large text text fits: 01
+PASS Vi-dark guide large text text fits: Chuẩn bị mã và vị trí
+PASS Vi-dark guide large text text fits: Đặt QR A tại bàn xuất phát, B ở kệ trái, C ở kệ phải theo bản đồ đã căn. Giữ cố định các mốc khi dùng lại bản căn đã lưu.
+PASS Vi-dark guide large text text fits: 02
+PASS Vi-dark guide large text text fits: Quét sản phẩm
+PASS Vi-dark guide large text text fits: Mở Quét mã để đọc sữa, A1 hoặc A2. Mỗi sản phẩm có số lượng 1; sữa ở B. Chọn Quét tiếp để đọc mã khác.
+PASS Vi-dark guide large text text fits: 03
+PASS Vi-dark guide large text text fits: Bắt đầu nhiệm vụ và AR
+PASS Vi-dark guide large text text fits: Trong Nhiệm vụ, mở #00001 và bắt đầu. Quét A1, A2 rồi QR A để căn vị trí. Theo đường đi, giao A1 tới B và A2 tới C; xác nhận tại từng điểm. Vị trí hai vở cập nhật khi hoàn thành nhiệm vụ.
+PASS Vi-dark guide large text text fits: 04
+PASS Vi-dark guide large text text fits: Hỏi Jarvis và dùng công cụ
+PASS Vi-dark guide large text text fits: Có thể mở Jarvis ngay khi dùng AR để hỏi về nhiệm vụ. Từ Công cụ, mở tồn kho, nhập/xuất kho và xuất Excel. AI trực tuyến dùng tài khoản nhân viên đã kết nối.
+PASS Vi-dark guide large text text fits: Reset nhiệm vụ chỉ đặt lại tiến độ giao; giữ bản căn bản đồ. Chỉ quét QR không tự căn được một phòng khác.
+PASS Vi-dark existing feature reachable: prototype:tools
+PASS Vi-dark existing feature reachable: 48:244
+PASS Vi-dark existing feature reachable: 5:780
+PASS Vi-dark existing feature reachable: 5:331
+PASS Vi-dark existing feature reachable: 215:2
+PASS Vi-dark existing feature reachable: prototype:transactions
+PASS Vi-dark existing feature reachable: 5:1216
+PASS Home return keeps Vietnamese within the same app session
+PASS unchanged scene/calibration/tracking: JarVisFigmaApp.unity
+PASS unchanged scene/calibration/tracking: Roompresent_VPS.unity
+PASS unchanged scene/calibration/tracking: RoompresentCheckedRegistration.json
+PASS unchanged scene/calibration/tracking: SmallRoomAR.cs
+PASS unchanged scene/calibration/tracking: RoompresentDeliveryVerification.cs

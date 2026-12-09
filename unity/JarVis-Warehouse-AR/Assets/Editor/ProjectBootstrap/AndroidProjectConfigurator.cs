@@ -1,4 +1,4 @@
-﻿using UnityEditor;
+using UnityEditor;
 using UnityEditor.Build;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -16,13 +16,15 @@ namespace ProjectBootstrap
         public static void ApplySettings()
         {
             PlayerSettings.companyName = "TEEP";
-            PlayerSettings.productName = "JarVis Warehouse AR";
+            PlayerSettings.productName = "Jarvis";
             PlayerSettings.SetApplicationIdentifier(
                 NamedBuildTarget.Android,
                 "com.teep.jarviswarehousear"
             );
-            PlayerSettings.bundleVersion = "0.4.11";
-            PlayerSettings.Android.bundleVersionCode = 35;
+            PlayerSettings.bundleVersion = "0.4.14";
+            PlayerSettings.SplashScreen.show = false;
+            PlayerSettings.SplashScreen.showUnityLogo = false;
+            PlayerSettings.Android.bundleVersionCode = 38;
             PlayerSettings.Android.minSdkVersion = AndroidSdkVersions.AndroidApiLevel29;
             PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevelAuto;
             PlayerSettings.SetScriptingBackend(
@@ -51,6 +53,7 @@ namespace ProjectBootstrap
                 BuildTargetGroup.Android,
                 BuildTarget.Android
             );
+            JarvisLauncherIcon.Apply();
             AssetDatabase.SaveAssets();
             Debug.Log("[AndroidProjectConfigurator] Samsung S20 Ultra baseline applied.");
         }

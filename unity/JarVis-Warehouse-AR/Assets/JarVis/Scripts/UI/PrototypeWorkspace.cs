@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using JarVis.Warehouse.Localization;
+using JarVis.Warehouse.Backend;
 namespace JarVis.Warehouse.UI
 {
     // New presentation destinations only. Transactions still use the existing inbound/outbound routes.
@@ -25,7 +26,7 @@ namespace JarVis.Warehouse.UI
         void Update()
         {
             if(nav==null)return;string next=nav.CurrentScreen+En+nav.Settings.Dark+ImportedSettings.TextScale;
-            if(next!=key){key=next;if(nav.CurrentScreen?.StartsWith("prototype:")==true)Build(nav.CurrentScreen.Substring(10));}
+            if(next!=key){key=next;if((nav.CurrentScreen=="prototype:profile"||nav.CurrentScreen=="prototype:activity"||nav.CurrentScreen=="prototype:tools"||nav.CurrentScreen=="prototype:transactions"))Build(nav.CurrentScreen.Substring(10));}
             if(clock!=null){clock.text=nav.Presence.TodayClock;badge.text=nav.Presence.CanWork?T("● Đang đếm","● Counting"):T("○ Đã tạm dừng","○ Paused");}
         }
         void Build(string kind)
@@ -41,7 +42,7 @@ namespace JarVis.Warehouse.UI
                 Row(card,T("Hoạt động của tôi","My activity"),T("Xem thời gian trực tuyến hôm nay","View today's online time"),"chart",0,()=>nav.Show("prototype:activity"));
                 Row(card,T("Cài đặt","Settings"),T("Ngôn ngữ, cỡ chữ và giao diện","Language, text size and appearance"),"settings",82,()=>nav.Show("5:1308"));
                 PrototypeUi.Text(content,font,T("Thời gian được tính khi bật Online. Tắt rồi bật lại sẽ đếm tiếp trong cùng ngày.","Time is counted while Online. Turning it off and back on continues the same day's total."),0,300,366,80,12,dark,false,true);
-                var logout=PrototypeUi.Action(content,font,T("Đăng xuất","Sign out"),0,408,366,48,dark,()=>PrototypeDialog.SignOut(nav),true);UniformUiSurface.Use(logout.GetComponent<Image>(),15,PrototypeUi.Hex("d82c3e"),Color.clear,0,false,false);
+                var logout=PrototypeUi.Action(content,font,OmsMobileSession.IsReady?T("Đăng xuất","Sign out"):T("Kết nối tài khoản nhân viên","Connect employee account"),0,408,366,48,dark,()=>{if(OmsMobileSession.IsReady)PrototypeDialog.SignOut(nav);else nav.Show("5:36");},true);UniformUiSurface.Use(logout.GetComponent<Image>(),15,PrototypeUi.Hex("d82c3e"),Color.clear,0,false,false);
             }
             else if(kind=="activity")
             {

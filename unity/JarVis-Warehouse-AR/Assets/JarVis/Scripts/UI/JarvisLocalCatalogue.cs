@@ -25,6 +25,21 @@ namespace JarVis.Warehouse.UI
             string data="barcode="+p.barcode+"; SKU="+p.sku+"; name="+Name(p,en)+"; location="+Location(p,en)+"; stockQuantity="+p.quantity+"; color="+(en?p.colorEn:p.color)+"; lot="+p.lot+" ("+(en?"sample lot":"lô mẫu")+"); expiry="+(p.expiry??"N/A");
             return (question??"")+(en?"\n[Exact app catalogue match; owner supplied sample, not live OMS. Answer from these known fields; stockQuantity is known. Answer directly. No generic confirmation request or disclaimer. Books without completed putaway have location 'Not updated'; do not invent B/C. ":"\n[Danh mục app khớp chính xác barcode; mẫu do chủ app cung cấp, chưa đồng bộ OMS. Trả lời theo thông tin này, stockQuantity đã biết. Trả lời thẳng; không kết bằng yêu cầu xác nhận hay chú thích chung. Vở chưa hoàn tất nhiệm vụ có vị trí 'Chưa cập nhật', không đoán B/C. ")+data+"]";
         }
+        // Same records and dynamic location rules as Inventory. Never writes OMS.
+        public static string RequestContext(string question,string verifiedBarcode,bool en)
+        {
+            var exact=Find(verifiedBarcode);
+            string prefix=en
+                ? "App inventory records below are available to answer stock/location. Use their recorded quantity, not a count inferred from the photo. Match only a clear product name or barcode; otherwise ask which item. Do not claim live OMS sync or a verified barcode unless stated. Answer directly; no generic referral to another system."
+                : "Dữ liệu Inventory của app ở dưới: dùng số lượng đã ghi để trả lời tồn kho, không đếm từ ảnh. Chỉ khớp khi rõ tên/mã; nếu chưa rõ hãy hỏi sản phẩm nào. Không nói đã đồng bộ OMS hay đọc được barcode khi chưa có bằng chứng. Trả lời thẳng, không chuyển người dùng sang hệ thống khác.";
+            string records=string.Join("\n",Items.Select(p=>p.code+" | "+Name(p,en)+" | barcode="+p.barcode+" | stockQuantity="+p.quantity+" | location="+Location(p,en)));
+            string evidence=exact==null?"":"\nExact barcode match="+exact.barcode;
+            string compact=(question??"")+"\n["+prefix+"\n"+records+evidence+"]";
+            // Detailed product fields are useful when they fit, while the complete
+            // stock snapshot remains the fallback for a longer user question.
+            string detailed=exact==null?null:Context(question,verifiedBarcode,en);
+            return detailed!=null&&detailed.Length<=950?detailed:compact;
+        }
         public static float Cards(Transform content,TMP_FontAsset font,ImportedFigmaNavigation nav,string query)
         {
             bool en=ImportedAppLocalization.IsEnglish,dark=nav.Settings.Dark;float y=0;string q=RoompresentMap2D.Normalize(query);

@@ -74,3 +74,7 @@ wiring belongs in a later step.
 
 The login is explicitly a local mock. It never writes the access code to disk,
 and only passes the transient value to `IAuthenticationService` for validation.
+
+## Latest review update — 0.4.14
+
+Open the [English / Vietnamese review guide](Docs/USER_GUIDE_VI_EN.md) for Unity setup, employee sign in and the six in-app QR codes. Home keeps its original layout; the guide is appended after Today's tasks. Each fresh launch starts in English. This update delivers source, without a new APK.

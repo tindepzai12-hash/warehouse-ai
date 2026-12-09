@@ -155,6 +155,12 @@ namespace JarVis.Warehouse.UI
             PrototypeUi.Icon(reset,"refresh",13,13,18,PrototypeUi.Muted(dark));
             PrototypeUi.Button(reset,()=>PrototypeDialog.Show(nav,en?"Reset mission?":"Đặt lại nhiệm vụ?",en?"Clear delivery progress for A1/A2. Saved map registration stays unchanged.":"Xóa tiến độ giao A1/A2 để làm lại. Giữ nguyên tọa độ map đã lưu.",en?"Reset":"Đặt lại",en?"Cancel":"Hủy",()=>Restart(nav)));
             PrototypeUi.Text(card, font, "A1 → B  •  A2 → C", 18, 39, 330, 29, 21, dark, true);
+            if(Current.accepted&&!Current.Complete)
+            {
+                var badge=PrototypeUi.Panel(card,"Mission working badge",256,42,90,24,dark,9,dark?"5c4d24":"fff1c2","00000000");
+                var label=PrototypeUi.Text(badge,font,en?"Working":"Đang làm",0,0,90,24,11,dark,true);
+                label.gameObject.AddComponent<UiColourOwner>();label.color=PrototypeUi.Hex(dark?"ffe59a":"806000");label.alignment=TextAlignmentOptions.Center;
+            }
             PrototypeUi.Text(card, font, en ? "• Scan the A1 and A2 product barcodes\n• Scan QR A to align your current location\n• Deliver A1 to B and A2 to C; verify each pair" : "• Quét barcode hai sản phẩm A1 và A2\n• Quét QR A để căn vị trí hiện tại\n• Giao A1 tới B, A2 tới C và xác thực từng cặp", 18, 73, 330, 67, 12, dark);
             var start=PrototypeUi.Action(card, font, Current.Complete ? (en ? "Mission completed" : "Đã hoàn thành nhiệm vụ") : (en ? "Start mission" : "Bắt đầu nhiệm vụ"), 18, 148, 330, 36, dark, () => Open(nav), true);
             start.interactable=!Current.Complete;

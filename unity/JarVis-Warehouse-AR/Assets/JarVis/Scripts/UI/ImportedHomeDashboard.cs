@@ -103,14 +103,14 @@ namespace JarVis.Warehouse.UI
             praise=PrototypeUi.Text(encouragement,font,"",12,8,308,43+extra,12,dark);praise.richText=true;
             PrototypeUi.Icon(streak,"info",17,202+extra,14,PrototypeUi.Muted(dark));
             rule=PrototypeUi.Text(streak,font,"",37,199+extra,312,24,10,dark,false,true);
-            var heading=PrototypeUi.Text(content,font,T("Phím tắt nhanh","Quick actions"),0,0,366,24,19,dark,true);PrototypeUi.Flow(heading.rectTransform,24);heading.overflowMode=TextOverflowModes.Overflow;
+            var heading=PrototypeUi.Text(content,font,T("Phím tắt nhanh","Quick actions"),0,0,366,32,19,dark,true);PrototypeUi.Flow(heading.rectTransform,32);heading.overflowMode=TextOverflowModes.Overflow;
             var grid=JarVisUi.Rect(content,"Quick actions",0,0,366,138);PrototypeUi.Flow(grid,138);
             var layout=grid.gameObject.AddComponent<GridLayoutGroup>();layout.constraint=GridLayoutGroup.Constraint.FixedColumnCount;layout.constraintCount=2;layout.cellSize=new Vector2(177,63);layout.spacing=new Vector2(12,12);
             Shortcut(grid,"Nhập / Xuất kho","Inbound / Outbound","arrowDown","e0eeff","1255d5",()=>nav.Show("prototype:transactions"));
             Shortcut(grid,"Tra tồn kho","Check inventory","box","fff1db","a8540b",()=>nav.Show("5:780"));
             Shortcut(grid,"Nhiệm vụ","Tasks","tasks","dcf6f2","086c68",()=>nav.Show("48:244"));
             Shortcut(grid,"Báo cáo sự cố","Report issue","alert","ffe7ed","b82640",()=>nav.Show("5:1029"));
-            var taskHeading=PrototypeUi.Text(content,font,T("Nhiệm vụ hôm nay","Today's tasks"),0,0,366,24,19,dark,true);PrototypeUi.Flow(taskHeading.rectTransform,24);taskHeading.overflowMode=TextOverflowModes.Overflow;
+            var taskHeading=PrototypeUi.Text(content,font,T("Nhiệm vụ hôm nay","Today's tasks"),0,0,366,32,19,dark,true);PrototypeUi.Flow(taskHeading.rectTransform,32);taskHeading.overflowMode=TextOverflowModes.Overflow;
             var taskCard=PrototypeUi.Panel(content,"Assigned tasks summary",0,0,366,190+extra,dark,22,dark?"203b60":"edf4ff",dark?"5078aa":"a7c6f3");PrototypeUi.Flow(taskCard,190+extra);
             var taskBadge=PrototypeUi.Panel(taskCard,"Task icon badge",18,14,32,32,dark,10,dark?"315786":"d5e5ff","00000000");
             PrototypeUi.Icon(taskBadge,"tasks",6,6,20,PrototypeUi.Hex(dark?"bdd6ff":"1255d5"));
@@ -121,6 +121,15 @@ namespace JarVis.Warehouse.UI
             var taskAction=PrototypeUi.Panel(taskCard,"Open latest task action",18,132+extra,330,44,dark,13,"1255d5","00000000");
             var actionText=PrototypeUi.Text(taskAction,font,T("Xem nhiệm vụ","View task"),14,0,270,44,13,dark,true);actionText.alignment=TextAlignmentOptions.MidlineLeft;actionText.color=Color.white;
             PrototypeUi.Icon(taskAction,"chevron",298,13,18,Color.white);PrototypeUi.Button(taskCard,OpenLatestTask);
+            var guideHeading=PrototypeUi.Text(content,font,T("Hướng dẫn sử dụng","User guide"),0,0,366,32,19,dark,true);PrototypeUi.Flow(guideHeading.rectTransform,32);
+            var guideCard=PrototypeUi.Panel(content,"User guide summary",0,0,366,166+extra,dark,22,dark?"203b60":"edf4ff",dark?"5078aa":"a7c6f3");PrototypeUi.Flow(guideCard,166+extra);
+            var guideBadge=PrototypeUi.Panel(guideCard,"Guide icon badge",18,16,32,32,dark,10,dark?"315786":"d5e5ff","00000000");
+            PrototypeUi.Icon(guideBadge,"file",6,6,20,PrototypeUi.Hex(dark?"bdd6ff":"1255d5"));
+            var guideTitle=PrototypeUi.Text(guideCard,font,T("Bắt đầu cùng Jarvis","Get started with Jarvis"),62,16,286,32,15,dark,true);guideTitle.alignment=TextAlignmentOptions.MidlineLeft;
+            PrototypeUi.Text(guideCard,font,T("Các bước sử dụng, mã sản phẩm và QR A, B, C.","Step-by-step help, product codes and QR points A, B, C."),18,58,330,40+extra,12,dark,false,true);
+            var guideAction=PrototypeUi.Action(guideCard,font,T("Mở hướng dẫn & mã QR","Open guide & QR codes"),18,108+extra,330,44,dark,()=>nav.Show(JarvisUserGuide.Route),true);
+            guideAction.name="Open user guide";
+            PrototypeUi.Button(guideCard,()=>nav.Show(JarvisUserGuide.Route));
             content.sizeDelta=new Vector2(366,850+extra*2);Canvas.ForceUpdateCanvases();scroll.verticalNormalizedPosition=previous;Paint();
         }
         void Shortcut(Transform parent,string vi,string en,string symbol,string fill,string accent,Action action)
@@ -152,7 +161,11 @@ namespace JarVis.Warehouse.UI
                 UniformUiSurface.Use(days[i],14,qualified?JarVisDesignTokens.Accent:Fill(Color.white),Edge(new Color(.73f,.82f,.94f)),qualified?0:1,false,false);checks[i].enabled=qualified;
             }
             latestTask=LatestTask(tasks);latestIsTrial=false;
-            if(!OmsMobileSession.IsReady){taskCopy.text=T("Đăng nhập để xem nhiệm vụ.","Sign in to view tasks.");taskMeta.text="";}
+            if(!OmsMobileSession.IsReady)
+            {
+                latestIsTrial=true;taskCopy.text="Roompresent · A1 → B, A2 → C";
+                taskMeta.text=T("NHIỆM VỤ THỬ","TEST MISSION")+" · "+RoompresentDeliveryMission.Summary;
+            }
             else if(latestTask!=null)
             {
                 taskCopy.text=string.IsNullOrWhiteSpace(latestTask.title)?latestTask.task_code:latestTask.title;

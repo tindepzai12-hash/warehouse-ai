@@ -46,7 +46,7 @@ namespace JarVis.Warehouse.UI
                 PrototypeUi.Text(root,font,labels[i],23,247+i*87,366,21,12,dark,true);
             }
             PrototypeUi.Action(root,font,en?"Sign in":"Đăng nhập",23,421,366,49,dark,()=>login.Invoke(),true);
-            var demo=PrototypeUi.Text(root,font,en?"Try demo":"Dùng thử Demo",23,493,366,40,12,dark);demo.color=dark?PrototypeUi.Hex("85b4ff"):PrototypeUi.Accent;demo.alignment=TextAlignmentOptions.Center;PrototypeUi.Button(demo.rectTransform,()=>{JarVis.Warehouse.Backend.OmsMobileSession.Clear();nav.Show("85:14");});
+            var demo=PrototypeUi.Text(root,font,en?"Try demo":"Dùng thử Demo",23,493,366,40,12,dark);demo.color=dark?PrototypeUi.Hex("85b4ff"):PrototypeUi.Accent;demo.alignment=TextAlignmentOptions.Center;PrototypeUi.Button(demo.rectTransform,()=>{JarVis.Warehouse.Backend.OmsMobileSession.Clear();nav.Home();});
         }
     }
 }

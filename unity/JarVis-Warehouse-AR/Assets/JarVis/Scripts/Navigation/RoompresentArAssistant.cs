@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.IO;
 using JarVis.Warehouse.Backend;
@@ -33,6 +33,9 @@ namespace JarVis.Warehouse.Navigation
         readonly float[] outputLevels=new float[48],samples=new float[256];
         bool opened,busy,permissionPending,wasVerifying;
         int generation;
+        bool thinking;
+        int thinkingStep=-1;
+        float thinkingStarted;
         string previous="";
         bool En=>ImportedAppLocalization.IsEnglish;
         string T(string vi,string en)=>En?en:vi;
@@ -119,7 +122,6 @@ namespace JarVis.Warehouse.Navigation
             chatMicLabel=Action(composer,T("Nói","Voice"),218,0,62,ToggleVoice).GetComponentInChildren<TMP_Text>();
             send=Action(composer,T("Gửi","Send"),288,0,66,SendText,true);
             input.onSubmit.AddListener(_=>SendText());
-            AddMessage(T("JarVis biết bạn đang giao A1 tới kệ trái B và A2 tới kệ phải C. Cần hỗ trợ, hãy nhắn hoặc nói. Khi mất tracking, bạn vẫn có thể xem sơ đồ 2D.","JarVis knows this task: A1 to left cart B, A2 to right cart C. Type or speak for help. A 2D schematic is available if tracking is lost."),false);
         }
         void BuildReport()
         {
@@ -143,7 +145,7 @@ namespace JarVis.Warehouse.Navigation
         void HidePanels(){input?.DeactivateInputField();incident?.DeactivateInputField();widget.gameObject.SetActive(false);chat.gameObject.SetActive(false);report.gameObject.SetActive(false);mapView.gameObject.SetActive(false);}
         public void Close()
         {
-            generation++;permissionPending=busy=false;recorder.Cancel();speech?.Dispose();speech=null;StopAllCoroutines();StopSpeech();
+            thinking=false;generation++;permissionPending=busy=false;recorder.Cancel();speech?.Dispose();speech=null;StopAllCoroutines();StopSpeech();
             HidePanels();pill.gameObject.SetActive(true);opened=false;state.text=T("Hỏi JarVis về nhiệm vụ","Ask JarVis about this task");LayoutWidget();chatState.text=T("Đã dừng. Bạn có thể gửi câu hỏi mới.","Stopped. You can send a new question.");
         }
         public static string TaskContext(RoompresentDeliveryRecord task,string selected,bool tracking)
@@ -203,7 +205,7 @@ namespace JarVis.Warehouse.Navigation
         }
         IEnumerator Answer(string question,bool voice,int ticket)
         {
-            bool attach=WantsMap(question,guide.DeliveryTracking);SetStatus(T("JarVis đang trả lời…","JarVis is thinking…"));
+            bool attach=WantsMap(question,guide.DeliveryTracking);BeginThinking();
             string context=TaskContext(RoompresentDeliveryMission.Current,guide.SelectedStop,guide.DeliveryTracking);
             if(attach)context+=" Offer the local 2D schematic now; the app will attach it after speech.";
             OmsMobileApi.JarvisReply reply=null;string error=null;
@@ -213,8 +215,9 @@ namespace JarVis.Warehouse.Navigation
             if(ticket!=generation)yield break;
             if(!localMap&&(error!=null||string.IsNullOrWhiteSpace(reply?.message)))
             {busy=false;Error(error==null?T("Chưa có câu trả lời. Hãy gửi lại nếu cần.","No answer received. Send again if needed."):OmsMobileApi.FriendlyError(error,En));if(attach)AddMap();yield break;}
-            string answer=localMap?(english?"Here is the saved Roompresent schematic. A is the table, B the left cart, C the right cart. This is a reference, not your live position.":"Mình gửi lại sơ đồ Roompresent đã lưu. A là bàn, B là kệ trái, C là kệ phải. Đây là sơ đồ tham khảo, không phải vị trí trực tiếp."):reply.message;previous=question+" / "+answer;
+            string answer=localMap?(english?"Here is the saved Roompresent schematic. A is the table, B the left cart, C the right cart.":"Mình gửi lại sơ đồ Roompresent đã lưu. A là bàn, B là kệ trái, C là kệ phải."):reply.message;previous=question+" / "+answer;
             if(previous.Length>180)previous=previous.Substring(0,180);
+            SetStatus(T("Sẵn sàng · Nhắn tin hoặc nói","Ready · Type or speak"));
             OpenChat();AddMessage((!localMap&&reply.synthetic?T("Phản hồi dự phòng · ","Fallback reply · "):"")+answer,false);
             if(voice)
             {
@@ -231,7 +234,21 @@ namespace JarVis.Warehouse.Navigation
             if(attach)AddMap(english);busy=false;SetStatus(T("Sẵn sàng · Nhắn tin hoặc nói","Ready · Type or speak"));
             Debug.Log("[RoompresentAssistant] Reply received; voice="+voice+" map="+attach+" synthetic="+(reply?.synthetic??false)+" localMap="+localMap+"; AR session retained.");
         }
-        void SetStatus(string value){state.text=value;LayoutWidget();chatState.text=value;}
+        void SetStatus(string value){thinking=false;state.text=value;LayoutWidget();chatState.text=value;}
+        void BeginThinking()
+        {
+            thinking=true;thinkingStep=-1;thinkingStarted=Time.unscaledTime;
+            TickThinking(0);
+        }
+        void TickThinking(float elapsed)
+        {
+            if(!thinking)return;
+            int step=PrototypeUi.ReducedMotion?2:Mathf.FloorToInt(elapsed/.4f)%3;
+            if(step==thinkingStep)return;
+            thinkingStep=step;
+            string value=T("JarVis đang suy nghĩ","JarVis is thinking")+new string('.',step+1);
+            state.text=value;chatState.text=value;LayoutWidget();
+        }
         void Error(string value){SetStatus(value);if(chat!=null&&chat.gameObject.activeSelf)AddMessage(value,false);}
         void AddMessage(string text,bool user)
         {
@@ -250,7 +267,7 @@ namespace JarVis.Warehouse.Navigation
         {
             OpenChat();if(map==null)map=RoompresentMap2D.LoadReference()??RoompresentMap2D.Create(guide);
             if(map==null){AddMessage(T("Chưa có sơ đồ sàn để hiển thị.","No floor schematic is available."),false);return;}
-            AddMessage((english?"2D schematic · A: table, B: left cart, C: right cart. Tap to enlarge. This is a reference, not live positioning.":"Sơ đồ 2D · A: bàn, B: kệ trái, C: kệ phải. Chạm ảnh để phóng to. Đây là sơ đồ tham khảo, không phải vị trí trực tiếp."),false);
+            AddMessage((english?"2D schematic · A: table, B: left cart, C: right cart. Tap to enlarge.":"Sơ đồ 2D · A: bàn, B: kệ trái, C: kệ phải. Chạm ảnh để phóng to."),false);
             var r=PrototypeUi.Panel(content,"2D map attachment",0,messageY,188,188,dark,14);var image=JarVisUi.Rect(r,"Roompresent map",4,4,180,180).gameObject.AddComponent<RawImage>();image.texture=map;image.raycastTarget=false;
             PrototypeUi.Button(r,()=>{mapFull.texture=map;mapView.gameObject.SetActive(true);mapView.SetAsLastSibling();input.DeactivateInputField();});
             messageY+=198;content.sizeDelta=new Vector2(354,Mathf.Max(viewport.rect.height,messageY));Canvas.ForceUpdateCanvases();scroll.verticalNormalizedPosition=0;
@@ -283,6 +300,7 @@ namespace JarVis.Warehouse.Navigation
         void Update()
         {
             if(guide==null)return;
+            TickThinking(Time.unscaledTime-thinkingStarted);
             if(chat.gameObject.activeSelf||report.gameObject.activeSelf)LayoutChat();
             bool recording=recorder.State==VoiceRecorderState.Recording||recorder.State==VoiceRecorderState.Stopped;
             micLabel.text=recording?T("Gửi giọng","Send voice"):T("Nói","Speak");mic.interactable=!busy&&!permissionPending;

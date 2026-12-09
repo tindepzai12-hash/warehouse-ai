@@ -14,6 +14,9 @@ namespace JarVis.Warehouse.Localization
         sealed class Label { public TMP_Text view; public string source,last; public float size,max,min; public bool auto; }
         static Dictionary<string,Entry> phrases;
         static ImportedAppLocalization active;
+        static bool startupLanguageSelected;
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStartupLanguage(){startupLanguageSelected=false;}
         readonly List<Label> labels=new List<Label>();
         readonly Dictionary<TMP_Text,Label> lookup=new Dictionary<TMP_Text,Label>();
         public int LabelCount=>labels.Count;
@@ -23,7 +26,8 @@ namespace JarVis.Warehouse.Localization
         public void Configure(Transform root)
         {
             active=this;Load();
-            JarvisLocalization.SetLanguage(PlayerPrefs.GetString("JarVis.InterfaceLanguage","vi")=="en"?SupportedLanguage.En:SupportedLanguage.Vi);
+            // English at every fresh app launch; keep an in-session choice across scene returns.
+            if(!startupLanguageSelected){startupLanguageSelected=true;JarvisLocalization.SetLanguage(SupportedLanguage.En);}
             var editable=new HashSet<TMP_Text>();
             foreach(var field in root.GetComponentsInChildren<TMP_InputField>(true))if(field.textComponent!=null)editable.Add(field.textComponent);
             foreach(var text in root.GetComponentsInChildren<TMP_Text>(true))if(!editable.Contains(text))Register(text);

@@ -14,7 +14,7 @@ namespace JarVis.Warehouse.UI
     {
         [Serializable] public sealed class Screen { public string id; public GameObject root; }
         public Screen[] screens;
-        public string initialScreen = "5:36";
+        public string initialScreen = "126:8";
         public string CurrentScreen { get; private set; }
         public int BoundButtonCount { get; private set; }
         public GameObject LastClickedButton { get; private set; }
@@ -62,17 +62,19 @@ namespace JarVis.Warehouse.UI
                 foreach(var screen in screens)if(screen.id=="48:244"||screen.id=="5:780"||screen.id=="182:2")screen.root.AddComponent<ImportedWarehouseLists>().Configure(this,screen.id=="48:244");
                 var offline=lookup["85:14"].AddComponent<ImportedOfflineBlur>();offline.Configure(this);
                 gameObject.AddComponent<PrototypeWorkspace>().Configure(this);
+                JarvisUserGuide.Attach(this);
                 WarehouseExcelExport.Attach(this);
                 Settings.BuildPrototypeMain();
                 lookup["5:36"].AddComponent<PrototypeLoginPresentation>().Configure(this);
             }
-            Show(initialScreen, false);
+            // Older saved scenes still serialize the login entry. Open the usable Home instead.
+            Show(Application.isPlaying && (initialScreen=="5:36" || initialScreen=="5:11") ? "126:8" : initialScreen, false);
             if(Application.isPlaying && OmsMobileSession.TryLoadEndpoint(out var warmEndpoint)) StartCoroutine(OmsMobileApi.Warmup(warmEndpoint));
         }
         public void Show(string id, bool remember = true)
         {
             if (!lookup.ContainsKey(id)) throw new ArgumentException("Unknown Figma screen " + id);
-            if(OmsMobileSession.IsReady&&Presence!=null&&!Presence.CanWork&&id!="5:36"&&id!="5:11"&&id!="85:14"&&id!="5:1308"&&id!="prototype:profile"&&id!="prototype:activity")
+            if(OmsMobileSession.IsReady&&Presence!=null&&!Presence.CanWork&&id!="5:36"&&id!="5:11"&&id!="85:14"&&id!="5:1308"&&id!="prototype:profile"&&id!="prototype:activity"&&id!=JarvisUserGuide.Route)
             {Notice(ImportedAppLocalization.IsEnglish?"Go online before using warehouse features.":"Bật trực tuyến trước khi sử dụng tính năng kho.");return;}
             var feedback = transform.Find("Runtime feedback");
             if (feedback != null) Destroy(feedback.gameObject);
@@ -113,7 +115,7 @@ namespace JarVis.Warehouse.UI
             lookup.Add(id,root);var list=new List<Screen>(screens){new Screen{id=id,root=root}};screens=list.ToArray();screensWithNavigation.Add(id);root.SetActive(false);
         }
         public void IncludePrototypeNavigation(string id){screensWithNavigation.Add(id);}
-        public void Home() { history.Clear(); Show(Presence!=null&&Presence.CanWork?"126:8":"85:14", false); }
+        public void Home() { history.Clear(); Show(!OmsMobileSession.IsReady || Presence!=null&&Presence.CanWork ? "126:8" : "85:14", false); }
         public void OpenMap(string locationCode)
         {
             lookup["215:2"].GetComponent<WarehouseMapScreen>()?.SetDestination(locationCode);
@@ -225,7 +227,7 @@ namespace JarVis.Warehouse.UI
                 switch (label)
                 {
                     case "Đăng nhập": Bind(target, Login); break;
-                    case "Dùng thử Demo": Bind(target, () => { OmsMobileSession.Clear(); Show("85:14"); }); break;
+                    case "Dùng thử Demo": Bind(target, () => { OmsMobileSession.Clear(); Home(); }); break;
                     case "BẬT TRỰC TUYẾN": case "ĐANG TRỰC TUYẾN": Bind(target, () => Presence?.Toggle()); break;
                     case "Quét mã nhanh": case "Quét mã": Bind(target, () => Show("5:331")); break;
                     case "Tạo tem hàng": Bind(target, () => Show("5:450")); break;

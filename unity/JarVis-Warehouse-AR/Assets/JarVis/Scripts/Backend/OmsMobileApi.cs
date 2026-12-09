@@ -301,8 +301,10 @@ namespace JarVis.Warehouse.Backend
                     { failed?.Invoke(Failure(request)); yield break; }
                 }
                 finally { Dispose(); }
-                if (!receipts || jpeg != null)
+                if (!receipts || jpeg != null || JarVis.Warehouse.UI.JarvisLocalCatalogue.Items.Length > 0)
                 {
+                    // The receipt endpoint accepts audio only, without the app inventory context.
+                    // Use the existing transcription/chat path so all modalities see Inventory.
                     // The legacy API has no receipt ID. Once a request is sent, require a new
                     // deliberate recording after a failure instead of risking duplicate charges.
                     RetryAllowed = false;
@@ -312,8 +314,11 @@ namespace JarVis.Warehouse.Backend
                         value => transcript = Parse<Transcript>(value)?.text, value => error = value, waiting);
                     if (error != null || string.IsNullOrWhiteSpace(transcript)) { failed?.Invoke(error ?? "EMPTY_TRANSCRIPT: Không nhận được lời nói"); yield break; }
                     if (transcript.Length > 1000) { failed?.Invoke("INVALID_AUDIO: Hãy ghi câu hỏi ngắn hơn"); yield break; }
-                    string response = null;
-                    yield return Json(endpoint, token, "/api/oms/mobile/jarvis/chat", ChatJson(transcript, jpeg),
+                    string response = null, verifiedBarcode = null;
+                    if(jpeg!=null)yield return DecodeCataloguePhoto(jpeg,value=>verifiedBarcode=value);
+                    string body=ChatJson(transcript,jpeg,verifiedBarcode);
+                    if(Parse<ChatBody>(body).message.Length>1000){failed?.Invoke("INVALID_INPUT: Hãy hỏi ngắn hơn để gửi kèm dữ liệu tồn kho");yield break;}
+                    yield return Json(endpoint, token, "/api/oms/mobile/jarvis/chat", body,
                         value => response = value, value => error = value, waiting);
                     JarvisReply answer = Parse<JarvisReply>(response);
                     if (error != null || string.IsNullOrWhiteSpace(answer?.message)) { failed?.Invoke(error ?? "INVALID_RESPONSE: Phản hồi AI không hợp lệ"); yield break; }
@@ -440,8 +445,7 @@ namespace JarVis.Warehouse.Backend
 
         public static IEnumerator AskJarvis(string question, byte[] jpeg, Action<JarvisReply> completed, Action<string> failed)
         {
-            yield return Write("/api/oms/mobile/jarvis/chat",
-                ChatJson(question, jpeg), completed, failed);
+            yield return AskJarvisForProduct(question,jpeg,null,completed,failed);
         }
 
         public static IEnumerator AskJarvisForProduct(string question,byte[] jpeg,string verifiedBarcode,Action<JarvisReply> completed,Action<string> failed)
@@ -592,13 +596,25 @@ namespace JarVis.Warehouse.Backend
             if (request.responseCode == 0) return NetworkFailureKind(request.error) + ": Không kết nối được máy chủ";
             return "REQUEST_REJECTED: Máy chủ từ chối yêu cầu (" + request.responseCode + ")";
         }
+        static IEnumerator DecodeCataloguePhoto(byte[] jpeg,Action<string> completed)
+        {
+            var texture=new Texture2D(2,2,TextureFormat.RGB24,false);
+            Color32[] pixels=null;int width=0,height=0;
+            try{if(ImageConversion.LoadImage(texture,jpeg)){pixels=texture.GetPixels32();width=texture.width;height=texture.height;}}
+            finally{UnityEngine.Object.Destroy(texture);}
+            if(pixels==null){completed(null);yield break;}
+            var task=System.Threading.Tasks.Task.Run(()=>JarVis.Warehouse.UI.ImportedCameraScanner.Decode(pixels,width,height));
+            while(!task.IsCompleted)yield return null;
+            if(task.IsFaulted){_=task.Exception;completed(null);yield break;}
+            string code=task.Result?.Text;
+            completed(JarVis.Warehouse.UI.JarvisLocalCatalogue.Find(code)!=null?code:null);
+        }
         internal static string ChatJson(string question, byte[] jpeg,string verifiedBarcode=null)
         {
             // Owner-supplied test metadata is context, never an unconditional image answer.
             string message = question ?? "";
             bool english=JarvisChatLanguage.English(message,JarVis.Warehouse.Localization.ImportedAppLocalization.IsEnglish);
-            if(JarVis.Warehouse.UI.JarvisLocalCatalogue.Find(verifiedBarcode)!=null)message=JarVis.Warehouse.UI.JarvisLocalCatalogue.Context(message,verifiedBarcode,english);
-            else if (jpeg != null) message = JarvisTestProduct.PhotoContext(message,english);
+            message=JarVis.Warehouse.UI.JarvisLocalCatalogue.RequestContext(message,verifiedBarcode,english);
             string instruction=english?"\nReply in English.":"\nTrả lời bằng tiếng Việt.";
             if(message.Length+instruction.Length<=1000)message+=instruction;
             return JsonUtility.ToJson(new ChatBody { message = message, images = jpeg == null ? new ChatImage[0] :

@@ -9,12 +9,13 @@ public final class JarvisExcelDownloads {
         Uri uri=null;boolean done=false;
         try{
             File source=new File(path).getCanonicalFile();
-            if(!source.isFile()||!source.getName().endsWith(".xlsx"))return "ERROR:INVALID_FILE";
+            boolean pdf=source.getName().endsWith(".pdf");
+            if(!source.isFile()||(!pdf&&!source.getName().endsWith(".xlsx")))return "ERROR:INVALID_FILE";
             File allowed=activity.getExternalFilesDir(null);
             if(allowed==null||!source.getPath().startsWith(allowed.getCanonicalPath()+File.separator))return "ERROR:OUTSIDE_APP";
             if(android.os.Build.VERSION.SDK_INT<29)return "ERROR:ANDROID_VERSION";
             ContentValues values=new ContentValues();values.put(MediaStore.Downloads.DISPLAY_NAME,source.getName());
-            values.put(MediaStore.Downloads.MIME_TYPE,"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+            values.put(MediaStore.Downloads.MIME_TYPE,pdf?"application/pdf":"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
             values.put(MediaStore.Downloads.RELATIVE_PATH,"Download/JarVis");values.put(MediaStore.Downloads.IS_PENDING,1);
             uri=activity.getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI,values);if(uri==null)return "ERROR:CREATE";
             try(InputStream in=new FileInputStream(source);OutputStream out=activity.getContentResolver().openOutputStream(uri)){
