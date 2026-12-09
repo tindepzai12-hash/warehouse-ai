@@ -1,6 +1,6 @@
 # Approved prototype to native uGUI
 
-Source: E:/JarVis-LiquidGlass-Prototype, B variant, measured live at 412 x 915. Latest user master prompt explicitly approves implementation and supersedes older Figma design authority.
+Source: E:/JarVis-LiquidGlass-Prototype, B variant, measured live at 412 x 915. The B variant is the approved layout reference for this implementation.
 
 Stack: existing uGUI Canvas, ImportedFigmaViewport (412 x 915), Android portrait. Repair existing runtime presentation, preserve ImportedFigmaNavigation/auth, ImportedPresence/server time, ImportedWarehouseLists/OMS and ImportedJarvisChat/AI/media. No new map logic, no administrative permissions on mobile. Browser review controls, Components and Before/After are inspection surfaces, not employee modules.
 

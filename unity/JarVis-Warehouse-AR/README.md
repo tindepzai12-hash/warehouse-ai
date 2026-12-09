@@ -1,80 +1,40 @@
-# JarVis Warehouse AR
+# Jarvis — Unity Warehouse App
 
-Unity client for the TEEP warehouse assistant prototype. The first target device is a Samsung Galaxy S20 Ultra running Android. Windows Editor play mode is used for rapid development and testing.
+Version **0.4.14**, Android version code **38**, Unity **6000.4.7f1**.
 
-## Baseline
+## Quick start
 
-- Unity Editor 6000.4.7f1
-- Universal Render Pipeline
-- Android ARM64 with IL2CPP
-- Minimum Android API level 29
-- Vulkan with OpenGL ES 3 fallback
-- Portrait orientation
-- AR Foundation and Google ARCore XR Plugin
-- Adaptive Performance with Google Android provider
-- Input System, AI Navigation, uGUI and Unity Test Framework
+1. Add this folder to Unity Hub and open it with the version above.
+2. Open `Assets/Scenes/JarVisFigmaApp.unity`.
+3. Press Play. The app opens Home in English.
+4. Scroll below **Today's tasks** to **User guide** for English/Vietnamese instructions, the review account, six QR codes and the bundled QR PDF.
 
-## Current prototype
+Read the [bilingual user guide](Docs/USER_GUIDE_VI_EN.md) for the complete review flow. Online authentication and Jarvis AI need the configured OMS service. Android Build Support is required for APK export; a new APK is not included in this source update.
 
-- JarVis splash scene with safe-area fade-in/fade-out into the employee login
-- Mobile employee login with Associate, Supervisor and Inventory demo roles
-- Runtime Vietnamese/English switching without reloading the application
-- AR Foundation camera background configured for the mobile URP renderer
-- Portrait safe-area dashboard for warehouse tasks
-- Mock task browsing, mock barcode matching and local completion progress
-- Typed warehouse task/item models with Assigned, In progress, Short pick, Damaged, Completed and Needs review states
-- WMS/backend interfaces plus a configurable JarVis chat client with no embedded endpoint or API key
-- Honest camera preview/manual barcode lookup service with duplicate suppression and no fake decoder claims
-- Label preview formatter, mock exception records and mock JarVis responses
-- Waypoint map service, shortest-route planner, 2D route graphic and indoor positioning interfaces
-- Safe-area operations workspace with task, scanner, label, chat, exception and warehouse-map panels
-- In-app Vietnamese/English toggle that rebuilds the active workspace immediately without reloading the scene
-- Editor validation for build order, scene components, serialized references and AR rendering setup
+## Features
 
-Mock task state is local-only and is not connected to a WMS/ERP or the JarVis backend.
-Camera preview is real when permission is granted, but decoding remains manual until a supported barcode package is selected. Label generation intentionally produces a non-scannable preview instead of a fake QR/Data Matrix.
+- Home with presence, activity streak, quick actions, Today's tasks and user guide.
+- Assigned, Working and Completed tasks; mission delivery and reset.
+- Barcode/QR scanner, compact inventory and product details.
+- Room map and AR delivery routes for the registered room.
+- Jarvis text, image and voice assistance, accessible while using AR.
+- Inbound/outbound screens, Excel export and issue reporting.
+- English/Vietnamese UI, theme and text-size controls.
 
-## Android build
+The local catalogue contains Milk, A1 and A2, quantity 1 each. Mission #00001 delivers A1 to B and A2 to C. Milk defaults to B; notebook locations update after completing the mission. Location QR codes A/B/C use the registered room coordinate system.
 
-Build the prototype with the installed Unity Android toolchain:
+## Startup and Android configuration
 
-```powershell
-unity build . --target Android --execute-method ProjectBootstrap.AndroidBuild.BuildApk --output-path "Builds/Android/JarVis-Warehouse.apk" --android-export-type apk
-```
+- Main scene: `Assets/Scenes/JarVisFigmaApp.unity`, first in Build Settings.
+- The Unity startup splash and Unity logo are disabled.
+- Product name: **Jarvis**; application ID: `com.teep.jarviswarehousear`.
+- Android ARM64 / IL2CPP, minimum API 29, OpenGL ES 3, portrait orientation.
+- AR Foundation / ARCore provide the Android AR integration.
 
-The prototype APK is written to `Builds/Android/JarVis-Warehouse.apk`. It uses the
-Android debug keystore; configure production signing before distribution.
+`Assets/Editor/ProjectBootstrap/AndroidProjectConfigurator.cs` applies these settings. Build entry point: `ProjectBootstrap.AndroidBuild.BuildApk`. Configure Android Build Support and local signing settings before building. Existing legacy scenes and their dependencies are retained for compatibility; they are not the main startup flow.
 
-## Planned modules
+## Development and verification
 
-1. Connect the existing task/provider interfaces to real WMS task intake
-2. Import real shelf/station identifiers into the existing waypoint model
-3. Add a supported Code 128, EAN-13 and QR decoding/encoding package
-4. Connect the existing route planner and arrow placeholder to a real mapped warehouse
-5. Configure and integrate the existing JarVis API client with the approved backend
-6. Safe action allowlist for AI suggestions
-7. Voice input and answer playback
-8. Avatar presentation states
+See [CONTRIBUTING.md](CONTRIBUTING.md) for module responsibilities, local configuration and focused checks. The [0.4.14 review results](Docs/USER_GUIDE_REVIEW_0414.txt) cover the guide, Home, sign-in navigation, QR decoding and layout in English/Vietnamese, light/dark themes and multiple text sizes. They do not establish physical AR accuracy or live account/AI availability.
 
-## Backend boundary
-
-The Unity client must never contain an OpenAI API key. It communicates only with the warehouse backend API. AI actions remain proposals until the Unity allowlist accepts them; inventory-changing or other sensitive operations require explicit user confirmation.
-
-## Source control
-
-Generated Unity folders are ignored. Large art, audio, model and video files are tracked with Git LFS. Commit every Unity asset together with its matching `.meta` file.
-## JarVis splash integration
-
-`Assets/TutorialInfo/Scripts/JarvisSplashController.cs` provides the first
-mobile intro flow: fade in **JarVis**, hold a total splash duration of about 1.8
-seconds, fade out, then load `LoginScene`.
-`JarvisSceneBuilder` creates and wires the Canvas, labels and build-scene order.
-The controller is intentionally offline and contains no API keys; backend/API
-wiring belongs in a later step.
-
-The login is explicitly a local mock. It never writes the access code to disk,
-and only passes the transient value to `IAuthenticationService` for validation.
-
-## Latest review update — 0.4.14
-
-Open the [English / Vietnamese review guide](Docs/USER_GUIDE_VI_EN.md) for Unity setup, employee sign in and the six in-app QR codes. Home keeps its original layout; the guide is appended after Today's tasks. Each fresh launch starts in English. This update delivers source, without a new APK.
+Backend source is at the [repository root](../../README.md). Provider secrets remain server-side. Generated Unity caches, local credentials, databases, APKs and build outputs are excluded from this source package.

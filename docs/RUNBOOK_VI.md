@@ -40,7 +40,7 @@ Chưa làm / chưa được phép tuyên bố:
 - CORS hiện mở cho mọi origin để thử nghiệm; phải giới hạn origin trước khi mở cho app Unity/mobile hay nhiều domain.
 - `static/i18n.js` dùng `zh-TW` cho default locale, placeholder và speech recognition.
 
-`docs/CODEX_HANDOFF_PROMPT.md` giữ lịch sử mock/Python để tra cứu; không dùng nó như hướng dẫn triển khai hiện tại. Khi mâu thuẫn, ưu tiên `server.js`, `package.json`, `render.yaml`, các tests và tài liệu này.
+Hướng dẫn thiết lập hiện tại: [BACKEND_SETUP.md](BACKEND_SETUP.md). Khi có khác biệt với tài liệu lịch sử, đối chiếu `server.js`, `package.json`, `render.yaml` và các tests.
 
 ## Cấu trúc cần biết
 

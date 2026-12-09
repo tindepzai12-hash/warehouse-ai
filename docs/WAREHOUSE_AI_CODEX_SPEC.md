@@ -114,7 +114,7 @@ The latest picking SOP ends at packing handoff. Do not silently mark a shipment 
 - Worker scans the location and each SKU, enters physical quantity, and confirms the count.
 - If the count matches the authoritative record, complete the count task.
 - If it differs, request a second count without exposing the expected quantity.
-- The latest source requests automatic finalization of physical quantity after a second discrepant count and creation of a variance report. Implement this as an explicit, auditable warehouse rule after the authorized worker confirms the recount, never as an AI decision.
+- Automatic finalization of physical quantity after a second discrepant count and creation of a variance report must follow an explicit, auditable warehouse rule after the authorized worker confirms the recount, never as an AI decision.
 - Proposed engineering safeguard: inconsistent first/second physical counts or intervening stock movements must remain unresolved for reconciliation; do not silently overwrite stock. Record this as an implementation rule in tests.
 - Store previous balance, observations, worker, times, adjustment, and variance report.
 
@@ -238,7 +238,7 @@ Teach Sort, Set in Order, Shine, Standardize, and Sustain using the user's scan 
 
 ### User-supplied numeric safety settings and source status
 
-The user requested retaining the following values and described them as general rules found online. No named applicable standard, equipment manual, or site-approved source was provided. Preserve them as user-supplied configuration, not verified law or universally applicable guidance:
+The following configuration values have no named applicable standard, equipment manual or site-approved source. They are unverified configuration examples, not legal requirements or universally applicable guidance:
 
 | Setting | Supplied value |
 |---|---|
@@ -258,7 +258,7 @@ An implementation agent may research authoritative sources to validate safety cl
 
 Separate three assets:
 
-1. This implementation specification for Codex.
+1. This implementation specification.
 2. Runtime SOP/FAQ/scenario documents for retrieval, with stable IDs, version, source, and approval metadata.
 3. Live warehouse facts accessed through the authorized service.
 
@@ -276,7 +276,7 @@ Validate action name, target ID, permissions, and current state. Opening a prepa
 
 ## 10. Proposed implementation contracts
 
-These are engineering defaults for Codex, not pre-existing services. Implement or refine them while preserving semantics.
+These are engineering defaults, not pre-existing services. Implement or refine them while preserving semantics.
 
 ### API
 

@@ -2,9 +2,9 @@
 
 ## Bản duyệt A–J mới — 2026-10-08
 
-[Prototype master prompt](http://127.0.0.1:4197/catalog.html): chạy `node serve.cjs 4197`. Không đóng server/bản cũ 4196. Báo cáo đầy đủ ở `../PRODUCT_SYSTEM_A_J.md`, kết quả kiểm tra ở `CATALOG_TEST_RESULTS.md` và `CATALOG_REVIEW.json`. Bản mới tách ngành → mẫu → kiểm tra, có web schema/brand review và phục hồi/in lại mô phỏng. 134 lựa chọn (120 mẫu có tên, 14 Khác). Theo master mới: Thời trang thay Quần áo và chất tẩy rửa ở Khác, thay đổi này cần duyệt trước chuyển dữ liệu thật.
+[Current prototype](http://127.0.0.1:4197/catalog.html): chạy `node serve.cjs 4197`. Không đóng server/bản cũ 4196. Báo cáo đầy đủ ở `../PRODUCT_SYSTEM_A_J.md`, kết quả kiểm tra ở `CATALOG_TEST_RESULTS.md` và `CATALOG_REVIEW.json`. Bản mới tách ngành → mẫu → kiểm tra, có web schema/brand review và phục hồi/in lại mô phỏng. 134 lựa chọn (120 mẫu có tên, 14 Khác). Trong prototype hiện tại: Thời trang thay Quần áo và chất tẩy rửa ở Khác, thay đổi này cần duyệt trước chuyển dữ liệu thật.
 
-Schema-driven ở mức prototype (`catalog-schema.js`), không phải API catalog đã triển khai. Sản phẩm/receipt draft/label copies tách biệt; custom prototype chỉ ở RAM, không lưu OMS. Chỉ triển khai Unity/backend/migration sau phê duyệt. Phần bên dưới mô tả bản mockup cũ 4196 để so sánh, không là yêu cầu mới thay thế master prompt.
+Schema-driven ở mức prototype (`catalog-schema.js`), không phải API catalog đã triển khai. Sản phẩm/receipt draft/label copies tách biệt; custom prototype chỉ ở RAM, không lưu OMS. Chỉ triển khai Unity/backend/migration sau phê duyệt. Phần bên dưới mô tả bản mockup cũ 4196 để so sánh, không là yêu cầu mới thay thế thiết kế hiện tại.
 
 Bản thử giao diện để chủ dự án duyệt. Không sửa scene Unity, API hoặc dữ liệu OMS. Không cấp SKU/barcode, không gửi request lưu và không thay đổi tồn kho. Vạch ở bước xem trước chỉ minh họa bố cục, không dùng để quét.
 

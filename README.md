@@ -1,64 +1,57 @@
-# Warehouse AI - Milestone A
+# Jarvis — Warehouse Assistant
 
-Backend Node.js/Express và browser test UI cho JarVis. Runtime hiện luôn dùng OpenAI Responses API; không còn `mock` hay `AI_MODE`. Frontend trong `static/` được Express phục vụ trực tiếp.
+Jarvis combines a Unity warehouse app with an OMS website and a Node.js service. The app provides warehouse tasks, barcode/QR lookup, inventory, AR navigation and an AI assistant that can be opened during AR.
 
-## Chạy local
+**Current Unity source: 0.4.14 · Unity 6000.4.7f1 · Android ARM64**
 
-Cài Node.js 18+ rồi chạy PowerShell:
+## Open the app on a laptop
 
-```powershell
-Set-Location E:\warehouse-ai
-npm ci
-if (-not (Test-Path .env)) { Copy-Item .env.example .env }
-npm start
-```
+1. Clone or download this repository.
+2. In Unity Hub, add [unity/JarVis-Warehouse-AR](unity/JarVis-Warehouse-AR).
+3. Install Unity **6000.4.7f1**. Android Build Support is needed only for an Android build.
+4. Open `Assets/Scenes/JarVisFigmaApp.unity` and press **Play**.
 
-Mở `http://localhost:8000`. Nếu cổng bận, đặt `$env:PORT='8001'` trước `npm start`.
+The app opens Home in English. Home includes presence, activity streak, quick actions and **Today's tasks**. The **User guide** is at the bottom, after Today's tasks, with English/Vietnamese instructions, six QR codes and a downloadable QR PDF.
 
-Tạo hoặc rotate user thử nghiệm; database chỉ lưu SHA-256 token:
+- [English / Vietnamese user guide](unity/JarVis-Warehouse-AR/Docs/USER_GUIDE_VI_EN.md)
+- [Unity project and features](unity/JarVis-Warehouse-AR/README.md)
+- [Development guide](unity/JarVis-Warehouse-AR/CONTRIBUTING.md)
+- [Latest Editor review results](unity/JarVis-Warehouse-AR/Docs/USER_GUIDE_REVIEW_0414.txt)
 
-```powershell
-npm run create-user -- create-user --user worker-demo --token-file .local-token
-Get-Content .local-token | Set-Clipboard
-```
+## Review account and QR codes
 
-Token này là token ứng dụng prototype, không phải OpenAI key. Có thể thêm `--role icqa` hoặc `--role supervisor`. Không commit `.env`, `.local-token` hoặc database.
+The guide displays **Account: admin · Password: 123456**. Choose **Open sign in** in the guide, or **Profile → Connect employee account**. Online sign in and AI require a reachable, configured OMS service with that account; opening the Unity project does not provision it.
 
-## Cấu hình
+The six codes are **Milk, A1, A2, A, B and C**. Display them on a second screen or print them for camera scanning. Mission #00001 delivers A1 to B and A2 to C. Each of the three catalogue products has quantity 1; milk is at B, while the notebooks' locations update after mission completion.
 
-Các biến môi trường nằm trong `.env.example`. `DATABASE_PATH` mặc định là `data/warehouse.sqlite3`. Đặt `OPENAI_API_KEY` trên máy/Render, không trong frontend hoặc chat; `OPENAI_MODEL` có thể để trống để dùng `gpt-4o-mini`. Server gọi Responses API với structured output và không gửi raw provider error ra client. `CORS_ALLOWED_ORIGINS` chỉ dùng khi cần frontend khác domain; để trống cho UI cùng domain.
+## Features
 
-Server giữ token SHA-256, session, idempotent retry theo `requestId`, quota 20 request/phút và 100 request/ngày mặc định, cùng validation provider. SQLite lưu users, sessions, replies, usage và inflight requests.
+- Task list, progress, delivery confirmation and mission reset.
+- Barcode/QR scanning, product details and inventory lookup.
+- Room map and AR guidance using the registered room alignment.
+- Jarvis chat, photos and voice, including assistance during AR.
+- Inbound/outbound screens, Excel export and issue reporting.
+- English/Vietnamese interface, theme and text-size settings.
 
-## API
+The bundled catalogue and room QR codes support review of the registered demonstration room. Live OMS data, online AI, device camera and physical AR depend on their configured services and supported hardware. Editor review verifies the interface and local flows; it does not certify live service availability or tracking accuracy in another room.
 
-| Endpoint | Chức năng |
-|---|---|
-| `GET /api/health` | Kiểm tra service/database |
-| `GET /api/me` | User, role và task được cấp |
-| `POST /api/feedback` | Validation, auth, RAG, session và feedback |
-| `GET /api/knowledge/{documentId}/{sectionId}` | Đọc nguồn SOP có xác thực |
+## Repository structure
 
-Các endpoint cần token dùng header `Authorization: Bearer <token>`. `GET /` và `/static/*` được phục vụ từ `static/`; không cần build frontend.
+| Folder | Contents |
+| --- | --- |
+| `unity/JarVis-Warehouse-AR` | Unity source, resources, project settings and in-app guide |
+| `oms-web` | Manager OMS website |
+| `oms` | OMS API, authentication and warehouse service modules |
+| `static` | Browser assistant interface |
+| `knowledge` | Reviewed assistant knowledge and SOP sources |
+| `docs`, `scripts`, `tests` | Backend documentation, maintenance tools and checks |
 
-## Render
+For the Node.js service, see [Backend setup](docs/BACKEND_SETUP.md) and [Runbook](docs/RUNBOOK_VI.md). Provider API keys belong in server environment variables, never in Unity assets or committed files.
 
-Tạo Web Service từ repository và dùng đúng cấu hình:
+## Android startup
 
-| Trường | Giá trị |
-|---|---|
-| Environment | **Node** |
-| Root Directory | Trống nếu `package.json` ở root |
-| Build Command | `npm install` |
-| Start Command | `npm start` |
-| Health Check Path | `/api/health` |
+The Unity splash screen and Unity logo are disabled in Player Settings and the Android configuration script. The first build scene is `JarVisFigmaApp`. This update contains source; no new APK is included.
 
-Đặt `DATABASE_PATH=/var/data/warehouse.sqlite3` khi gắn Persistent Disk tại `/var/data`. Không có disk thì SQLite trên Render là ephemeral và có thể mất user/session sau restart hoặc deploy. Giữ một instance vì SQLite không dành cho nhiều instance ghi đồng thời.
+## Tiếng Việt
 
-Để tạo user demo trên Render Free không có Shell, đặt `PROTOTYPE_TOKEN_SHA256` bằng SHA-256 lowercase của token riêng của bạn. Server sẽ tạo user `render-demo` khi khởi động; raw token không được lưu trong mã nguồn.
-
-## Giới hạn
-
-Kho kiến thức chạy lexical RAG từ `knowledge/reviewed.json` và các SOP `official_release` có `runtime_approved: true` trong `knowledge/warehouse-sops.json`; SOP draft và `knowledge/unverified.json` không được dùng. Prototype không có WMS live, không thay đổi tồn kho, không tạo route và không xác nhận transaction. Cần đánh giá người thật, identity provider, phân quyền WMS, retention và audit trước production.
-
-Chạy `npm run verify` và `npm run validate:knowledge` trước khi deploy. Xem [runbook hiện tại](docs/RUNBOOK_VI.md), [hợp đồng Unity tương lai](docs/UNITY_API_CONTRACT.md), [docs/RENDER.md](docs/RENDER.md) và [docs/ROADMAP.md](docs/ROADMAP.md). Nếu tài liệu cũ mâu thuẫn với code, ưu tiên `server.js`, `render.yaml`, tests và runbook.
+Mở `unity/JarVis-Warehouse-AR` bằng Unity **6000.4.7f1**, mở scene `JarVisFigmaApp` rồi bấm Play. Ứng dụng mặc định tiếng Anh; có thể chuyển EN/VI. Hướng dẫn nằm cuối Trang chủ, dưới **Nhiệm vụ hôm nay**, gồm tài khoản kiểm tra, cách sử dụng và QR **Sữa, A1, A2, A, B, C**. Xem [hướng dẫn song ngữ](unity/JarVis-Warehouse-AR/Docs/USER_GUIDE_VI_EN.md).

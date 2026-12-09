@@ -53,7 +53,7 @@ Sau review độc lập đã sửa Sign in recovery và nút Accept/Start/Resume
 - **Working thiếu nhiệm vụ đã nhận:** nhận cả ACCEPTED/IN_PROGRESS/BLOCKED, badge vẫn chỉ rõ status. Không đổi backend state machine. Nút task detail gọi rõ Accept/Start/Resume/Complete.
 - **Recovery khó hiểu:** Tasks/Inventory signed-out hiện Sign in thay Refresh; callback tới login, không tự đăng nhập hay fake success.
 
-Files chính: ImportedUiPolish, ImportedUtilityIcon, ImportedFigmaNavigation, ImportedHomeDashboard, ImportedWarehouseLists, ImportedSettings, ThemeSwitchMotion; font TTF/TMP/mapping/license; UiUxAuditReview và SettingsControlsReview; CODEX_CONTEXT. Snapshot GitHub còn đồng bộ các dependency đã hoàn thành lượt trước: WarehouseProductWorkspace, templates/translations, PrototypeWorkspace, PrototypeMascot và ProductWorkspaceReview. Không nhận các thay đổi backend có sẵn là công việc lượt này.
+Files chính: ImportedUiPolish, ImportedUtilityIcon, ImportedFigmaNavigation, ImportedHomeDashboard, ImportedWarehouseLists, ImportedSettings, ThemeSwitchMotion; font TTF/TMP/mapping/license; UiUxAuditReview và SettingsControlsReview; tài liệu dự án. Snapshot GitHub còn đồng bộ các dependency đã hoàn thành lượt trước: WarehouseProductWorkspace, templates/translations, PrototypeWorkspace, PrototypeMascot và ProductWorkspaceReview. Không nhận các thay đổi backend có sẵn là công việc lượt này.
 
 ## E. Kiểm thử và giới hạn
 
@@ -76,10 +76,6 @@ Ngoại lệ còn lại: text overflow detector ở Quick actions/Today's tasks 
 ### Nghiên cứu / nguồn
 
 Tên thứ dùng dạng abbreviated theo [Unicode CLDR English](https://www.unicode.org/cldr/charts/48/summary/en.html), không narrow initials. [W3C non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) là tham chiếu ngưỡng3:1 cho control, không chứng nhận WCAG của app Unity. Font [Google Fonts Be Vietnam Pro](https://github.com/google/fonts/tree/main/ofl/bevietnampro) được nhúng, license tại Docs/BeVietnamPro-OFL.txt. Các trang/font đã được kiểm tra HTTP trực tiếp; search-service lỗi/không trả nội dung không được dùng làm bằng chứng.
-
-## F. Project memory
-
-File riêng: `C:\Users\Windows\.codex\visualizations\2026\09\25\01a0d680-32c9-7860-b7b1-61b2c45328c7\tính tình của cậu chủ.md`, 24 quy tắc. Nguồn: conversation cung cấp, AGENTS/CODEX_CONTEXT/workflow/docs và lịch sử Git truy cập được. Không đọc được toàn bộ chat ngoài context, không suy tính cách đời tư; không commit/push file này.
 
 ## G–H. Đóng gói và tiếp theo
 

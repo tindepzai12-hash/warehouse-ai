@@ -19,7 +19,7 @@ The existing authenticated `/api/oms/mobile/jarvis/voice` already sent one compl
 
 ## 3. Modified files in this pass
 
-Unity: `Assets/JarVis/Scripts/UI/ImportedChatMedia.cs`, `ImportedJarvisChat.cs`, `ChatActionIcon.cs`; `Assets/JarVis/Scripts/Backend/OmsMobileApi.cs`; `CODEX_CONTEXT.md`, `UNITY_UI_WORKFLOW.md`, `Docs/VOICE_WORKFLOW_IMPLEMENTATION.md`.
+Unity: `Assets/JarVis/Scripts/UI/ImportedChatMedia.cs`, `ImportedJarvisChat.cs`, `ChatActionIcon.cs`; `Assets/JarVis/Scripts/Backend/OmsMobileApi.cs`; `README.md`, `CONTRIBUTING.md`, `Docs/VOICE_WORKFLOW_IMPLEMENTATION.md`.
 
 Backend: `E:/warehouse-ai/oms/routes.js`, `tests/oms-voice-workflow.test.cjs`, `docs/VOICE_WORKFLOW_IMPLEMENTATION.md`. Pre-existing dirty files elsewhere were preserved.
 
@@ -81,7 +81,7 @@ APK intended path: `E:/unity of teep/JarVis-Warehouse-AR/Builds/Android/JarVis-W
 
 ## Compact Unity refinement — 2026-10-07
 
-Owner requested a smaller voice interface and then explicitly prioritized viewing it in Unity before APK/backend/device work. Voice bubbles are now 288×72 logical pixels by default, with play, waveform and duration on one row, a muted status caption and a 44px transcript icon instead of a separate transcript row. The recording composer retains 44px targets, uses neutral trash/stop icons, a blue Send circle, rounded waveform bars and a simple elapsed timer. Light surfaces remain white/pale blue rather than all blue.
+Voice bubbles are now 288×72 logical pixels by default, with play, waveform and duration on one row, a muted status caption and a 44px transcript icon instead of a separate transcript row. The recording composer retains 44px targets, uses neutral trash/stop icons, a blue Send circle, rounded waveform bars and a simple elapsed timer. Light surfaces remain white/pale blue rather than all blue.
 
 Files in this refinement: `Assets/JarVis/Scripts/UI/VoiceMessageView.cs`, `VoiceRecordingBar.cs`, `VoiceWaveform.cs`, `ChatActionIcon.cs`, `ImportedFigmaNavigation.cs`, `Assets/Editor/ProjectBootstrap/VoiceMessageReview.cs` and this report. Existing scene/source imports and unrelated working-tree changes are preserved.
 

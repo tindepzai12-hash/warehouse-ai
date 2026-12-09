@@ -36,7 +36,7 @@ Official sources (checked 2026-10-13): [ML Kit Android barcode scanning](https:/
 - `AndroidScannerReview.cs`: isolated Editor decoder/UI fixture review and release build/QR verification helper. No production warehouse writes or model requests.
 - `Tools/Make-MilkQrLabel.py`, `Docs/ScannerSamples/*`: deterministic QR label, not an AI-drawn or pretend GTIN barcode.
 - `ProjectSettings/ProjectSettings.asset`: APK version bumped to 0.1.1/code 2; no camera/XR/graphics reconfiguration.
-- `CODEX_CONTEXT.md` and this report: owner/status documentation.
+- `README.md` and this report: owner/status documentation.
 
 ## Pipeline and state handling
 

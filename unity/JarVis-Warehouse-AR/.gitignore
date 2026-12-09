@@ -1,8 +1,6 @@
 # Backend root ignores data/; Unity source Data and skill catalogs are not databases.
 !/Assets/JarVis/Scripts/Data/
 !/Assets/JarVis/Scripts/Data/**
-!/.agents/skills/**/data/
-!/.agents/skills/**/data/**
 /[Ll]ibrary/
 /[Tt]emp/
 /.utmp/
@@ -64,3 +62,11 @@ crashlytics-build.properties
 __pycache__/
 *.pyc
 *_BurstDebugInformation_DoNotShip/
+
+# Local development-assistant instructions are not part of the source package.
+/.agents/
+/.codex/
+/.deja/
+/AGENTS.md
+/CODEX_CONTEXT.md
+/UNITY_UI_WORKFLOW.md

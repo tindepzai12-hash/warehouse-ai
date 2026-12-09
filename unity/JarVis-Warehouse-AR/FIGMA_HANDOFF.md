@@ -1,6 +1,6 @@
 # JarVis Warehouse — Figma handoff
 
-**Current row rule (2026-10-02):** edit the lower row only. The owner's newer instruction supersedes the older upper-row/reference language in this file. See `E:\warehouse-ai\docs\JARVIS_CHANGE_MAP.md` for the compact cross-platform contract.
+**Current row rule (2026-10-02):** edit the lower row only. The lower row is the current Figma reference. See `E:\warehouse-ai\docs\JARVIS_CHANGE_MAP.md` for the compact cross-platform contract.
 
 Updated: 2026-09-27 (Asia/Saigon)
 
@@ -12,9 +12,9 @@ Updated: 2026-09-27 (Asia/Saigon)
 - Mobile frame size: `412 x 915`
 - Visual direction: clean warehouse mobile UI, primary blue + white, consistent with the Vinamilk-like blue/white direction requested by the owner.
 
-## Required reading for the next Codex
+## Design references
 
-1. Read `AGENTS.md` and `CODEX_CONTEXT.md` in this project.
+1. Read `CONTRIBUTING.md` in this project.
 2. Open the Figma file above and inspect the current visible frames before editing.
 3. Preserve all existing user content. Prefer hiding obsolete frames/layers instead of deleting them.
 4. Keep every mobile screen at 412 x 915 unless the content is intentionally scrollable.
@@ -87,7 +87,7 @@ Updated: 2026-09-27 (Asia/Saigon)
 - Incident Report must retain the emergency call action.
 - Settings must retain the Security module and Change password action.
 
-## Remaining work for the next Codex
+## Historical design checklist
 
 1. Review every frame at 100% zoom for any text clipping introduced by Vietnamese labels. Task List, the Kệ D review screen, and AI Chat were visually checked in this pass.
 2. Rebuild/verify the top header of `home-dashboard`: the Task List/Home split is correct, but the online Home header should still show the user/status area and the `ĐANG TRỰC TUYẾN` control above the next-task card.
@@ -110,7 +110,3 @@ Updated: 2026-09-27 (Asia/Saigon)
 - Kept the header and activation control above the scrim. The control now reads `BẬT TRỰC TUYẾN` on one line.
 - Applied `Be Vietnam Pro` to all 676 text layers on Page 1 so the locked dashboard and the rest of the current design use one typography family.
 - Visually verified the final frame at 84% zoom: 412 x 915, no clipping, header remains readable, and the lock/message hierarchy is centered.
-
-## Suggested prompt for Codex on another machine
-
-Read `AGENTS.md`, `CODEX_CONTEXT.md`, and `FIGMA_HANDOFF.md` first. Continue the JarVis Warehouse Figma work in the linked file. Inspect the current frames before editing and preserve completed work. Finish the remaining acceptance checklist in `FIGMA_HANDOFF.md`, keep all screens at 412 x 915 except intentionally scrollable content, keep the center scan button aligned exactly like `home-dashboard`, and do not remove functional content. After each group of edits, visually verify the affected screens in Figma and update `FIGMA_HANDOFF.md` with what changed and what remains.

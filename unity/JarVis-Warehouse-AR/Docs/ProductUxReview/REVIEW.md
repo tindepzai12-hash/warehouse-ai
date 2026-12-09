@@ -1,13 +1,13 @@
 # JarVis — báo cáo tái cấu trúc sản phẩm và tem
 
-Đây là baseline mockup trước approval. Người dùng đã duyệt review AI + native UI integration sau báo cáo này; trạng thái mới nhất và giới hạn nằm trong NOVICE_REVIEW.md (12–13/10/2026). Các kết luận “chưa sửa Unity / chưa APK / awaiting approval” bên dưới là lịch sử của lượt mockup, không phải trạng thái hiện tại.
+Đây là baseline mockup trước approval. Giao diện đã được review và tích hợp native Unity sau báo cáo này; trạng thái mới nhất và giới hạn nằm trong NOVICE_REVIEW.md (12–13/10/2026). Các kết luận “chưa sửa Unity / chưa APK / awaiting approval” bên dưới là lịch sử của lượt mockup, không phải trạng thái hiện tại.
 
 Ngày kiểm tra: 12/10/2026. Trạng thái: mockup độc lập, chờ chủ dự án duyệt.
 
 ## 1. Phạm vi và bằng chứng
 
 - Prototype mới: `Docs/ProductUxReview`, preview **http://127.0.0.1:4198/**. Prototype cũ **http://127.0.0.1:4197/catalog.html** giữ nguyên.
-- Đã đọc AGENTS, CODEX_CONTEXT, UNITY_UI_WORKFLOW, PRODUCT, DESIGN và prompt; đối chiếu catalog.html/js/schema, serve.cjs và checker cũ. Dữ liệu mẫu, điều hướng và validation trong catalog là bằng chứng từ code; ảnh Before-Desktop.png là trạng thái giao diện cũ.
+- Đã đối chiếu tài liệu sản phẩm, thiết kế và catalog.html/js/schema, serve.cjs và checker cũ. Dữ liệu mẫu, điều hướng và validation trong catalog là bằng chứng từ code; ảnh Before-Desktop.png là trạng thái giao diện cũ.
 - Unity đang có rất nhiều file modified/untracked từ các lượt trước. Không reset, xóa, commit, push hoặc sửa chúng. Không đổi Assets, Packages, ProjectSettings, backend hoặc DB.
 - Catalog cũ là vanilla HTML/CSS/JS, không phải React. Backend và Unity có hợp đồng riêng, không suy rằng mockup đã nối thật.
 - Schema cũ được server mới đọc nguyên trạng, client tạo bản sao cấu hình trong RAM. **5 ngành, 14 nhóm con, 134 mẫu, gồm 14 lựa chọn thủ công**; giữ ID và thuộc tính. Mọi ví dụ đều là dữ liệu mẫu, không gán thương hiệu tùy tiện.

@@ -6,7 +6,7 @@ Approved scope: fix C verification, separate QR/barcode frames, rescan-A and exi
 
 Layout: collapsed JarVis pill at upper-left below top toolbar; expanded 346×154 card. Chat/report occupy at most lower half with a single message scroll owner and 48-unit actions. Keyboard lifts/reduces chat panel; camera and AR anchors remain active. Red X cancels recording/audio and closes assistant. No settings icon. During code verification, assistant collapses to leave frame visible.
 
-Map: owner requested a clean rectangular diagram, square B/C markers and no separate 2D button. Show actual saved A/B/C floor access points and only complete NavMesh paths in map-local coordinates, with a metric grid; remove the irregular scan footprint. The surrounding rectangle is a presentation frame, not a surveyed wall. Attach an expandable image in chat for map/tracking help, after voice playback. Never infer current position when tracking is unavailable.
+Map presentation uses a clean rectangular diagram, square B/C markers and no separate 2D button. Show actual saved A/B/C floor access points and only complete NavMesh paths in map-local coordinates, with a metric grid; remove the irregular scan footprint. The surrounding rectangle is a presentation frame, not a surveyed wall. Attach an expandable image in chat for map/tracking help, after voice playback. Never infer current position when tracking is unavailable.
 
 Network: reuse authenticated OMS OpenAI gateway, no bundled key. Explicit mic permission; ≤30 seconds real PCM recording → transcribe → task-context chat → speech. No automatic retry or mission completion by AI. Report saved locally as pending (no incident endpoint currently exists); explicitly label this in UI.
 

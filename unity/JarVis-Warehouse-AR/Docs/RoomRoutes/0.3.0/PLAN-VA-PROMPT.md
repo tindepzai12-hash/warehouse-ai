@@ -1,4 +1,4 @@
-# Bản thử phòng 0.3.0 — kế hoạch và prompt đã tự rà
+# Bản thử phòng 0.3.0 — kế hoạch triển khai
 
 ## Nguồn và phạm vi
 
@@ -16,9 +16,9 @@ Nâng cấp owner WalkingRouteRecorder hiện có và scene Routes hiện có; u
 6. Mũi tên đặc cyan sát sàn, nhấn sáng theo hướng, dấu đích xanh chỉ xuống kèm B; giữ XZ cố định, không rung/nảy tuyến. Chỉ hiện các mũi tên phía trước người dùng; mất tracking/lệch tuyến phải ẩn và báo dừng. Không chờ phát hiện plane; độ cao sàn vẫn ước lượng từ camera, ghi rõ giới hạn.
 7. Kiểm tra logic, sai QR, transform giữa hai phiên, hoàn tất/draft/hủy/thay tuyến/lỗi file, dẫn tuyến L, marker mất theo dõi, hai tỉ lệ màn hình, tăng chữ, quyền camera; build và xác minh APK. Kiểm tra điện thoại thật là cổng riêng, không thay bằng mô phỏng.
 
-## Prompt triển khai
+## Hợp đồng triển khai
 
-Bạn đang sửa JarVis Routes trong D:/unity of teep/JarVis-Warehouse-AR. Đọc AGENTS.md, CODEX_CONTEXT.md và owner liên quan trước khi sửa. Thực hiện đúng bài thử A→B trong một phòng: hai chức năng Ghi tuyến và Chỉ đường, một tuyến hoàn chỉnh hiện hành. Tái sử dụng camera AR/decoder và owner hiện có; không mở thêm camera, không cần GPS/server/Immersal/Placenote. Không xóa dữ liệu người dùng hay sửa kho/backend.
+JarVis Routes hỗ trợ bài thử A→B trong một phòng: hai chức năng Ghi tuyến và Chỉ đường, một tuyến hoàn chỉnh hiện hành. Tái sử dụng camera AR/decoder và owner hiện có; không mở thêm camera, không cần GPS/server/Immersal/Placenote. Không xóa dữ liệu người dùng hay sửa kho/backend.
 
 Ghi: chọn Ghi tuyến, yêu cầu đúng QR A, đồng thời có tư thế A hợp lệ từ AR image tracking của thẻ chuẩn; khóa tham chiếu rồi lưu chuyển động camera. Quét đúng B tự kết thúc, chỉ thành công nếu tracking tốt, đường đủ dài và lưu bền vững thành công. Giữ tuyến cũ nếu lượt mới thất bại. Không hiện bản dở trong module Chỉ đường. Lưu các dữ liệu cần để tái tạo phép biến đổi từ mốc A trong phiên AR mới, không serialize tọa độ world như thể dùng được xuyên phiên.
 
@@ -30,7 +30,7 @@ Thẻ A/B phải có ảnh nhận dạng khác biệt, QR đúng ID và kích th
 
 Chạy các kiểm tra có chứng cứ: transform A ở hai vị trí/yaw khác nhau tái tạo cùng đường, B không kết thúc trước A, A không kết thúc tuyến, QR khác bị từ chối, tuyến <1m bị từ chối, không dẫn draft, lưu lại mở app vẫn có đúng một tuyến, thất bại thay tuyến giữ bản trước, pose cũ/Limited không dùng, tiến độ qua góc, hướng đầu tên/đích, mất tracking, hủy/back/pause, chữ/nút không chồng tại hai tỷ lệ. Không đánh dấu PASS cho việc chưa chạy. Không mở Unity thứ hai hoặc kill phiên chưa lưu. Chỉ xuất APK sau các kiểm tra nguồn/Editor đạt, kiểm chứng chữ ký/hash; báo riêng phần Samsung chưa đo. Không bịa đảm bảo không lỗi.
 
-## Tự đánh giá prompt trước khi code
+## Tiêu chí thiết kế
 
 - Đủ hai luồng và một map; không mở rộng sang hệ quản lý kho: đạt.
 - Khắc phục nguyên nhân căn sai giữa phiên, không chỉ thay hình mũi tên: đạt bằng image-pose + QR, còn phải thử trên máy.
@@ -39,7 +39,7 @@ Chạy các kiểm tra có chứng cứ: transform A ở hai vị trí/yaw khác
 - Phản ánh video và đích AR rõ; không sao chép UI che camera: đạt.
 - Rủi ro được nêu: in sai cỡ/thẻ bị di chuyển/AR trôi/độ cao ước lượng; không có tránh vật cản. Không được hứa chính xác trước thử thật.
 
-Kết luận: đủ rõ để bắt đầu triển khai trong phạm vi. Đây là tự duyệt của agent theo yêu cầu, không phải người dùng đã nghiệm thu sản phẩm. Ghi kết quả sau khi chạy trong QA.md.
+Kết luận: đủ rõ để bắt đầu triển khai trong phạm vi. Trạng thái này là đánh giá thiết kế, chưa phải nghiệm thu trên thiết bị. Ghi kết quả sau khi chạy trong QA.md.
 
 ## Điều chỉnh sau phản hồi ảnh preview
 

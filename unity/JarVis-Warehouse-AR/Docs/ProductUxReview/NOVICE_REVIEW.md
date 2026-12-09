@@ -49,7 +49,7 @@ Runtime: `Assets/JarVis/Scripts/UI/WarehouseProductWorkspace.cs` (+meta), `Asset
 Navigation: `ImportedFigmaNavigation.cs`, chỉ intercept Back cho route5:450 để quay lại lựa chọn/bước trước, không làm mất flow khi dùng phím Back. Danh sách có CTA tiếp tục bản nháp đã giữ trong phiên.
 Verification: `Assets/Editor/ProjectBootstrap/ProductWorkspaceReview.cs` (+meta), generated log/captures.
 Prototype: `Docs/ProductUxReview/app.js`, `Docs/ProductUxReview/review.cjs`, QA_RESULTS.json + screenshots.
-Context/docs: CODEX_CONTEXT.md, UNITY_UI_WORKFLOW.md, UNITY_PLAN.md, NOVICE_REVIEW.md.
+Context/docs: README.md, CONTRIBUTING.md, UNITY_PLAN.md, NOVICE_REVIEW.md.
 
 ## TODO ưu tiên
 

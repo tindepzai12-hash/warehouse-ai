@@ -1,6 +1,6 @@
 # JarVis Maps — nâng quét vật phẩm, sơ đồ và chỉ đường
 
-Ngày 26/10/2026, Asia/Saigon. Yêu cầu kế hoạch/prompt được bổ sung bằng yêu cầu xuất APK và chép Samsung. Bản 0.2.1 thực hiện các lát cắt mô tả bên dưới; không coi các mốc tương lai đã hoàn thành.
+Ngày 26/10/2026, Asia/Saigon. Phạm vi phát hành gồm mã nguồn, APK và chuyển bản thử sang Samsung. Bản 0.2.1 thực hiện các lát cắt mô tả bên dưới; không coi các mốc tương lai đã hoàn thành.
 
 ## Kết quả khảo sát mã và ảnh
 
@@ -52,21 +52,6 @@ Ngày 26/10/2026, Asia/Saigon. Yêu cầu kế hoạch/prompt được bổ sung
 - Chép Download Samsung qua ADB nếu có, MTP nếu chỉ có truyền tệp; xác nhận dung lượng/hash đọc lại. Chép file không đồng nghĩa đã cài/đi thử.
 - Thiết bị thử: quét phòng có đồ, save/export, PC dựng, mở cùng map và đối chiếu vị trí. Có log/capture thật mới kết luận alignment.
 
-## Prompt cho GPT-6.1 High / model ít token hơn
-
-Bạn tiếp tục JarVis Maps tại D:/unity of teep/JarVis-Warehouse-AR. Đọc AGENTS.md, CODEX_CONTEXT.md và UNITY_UI_WORKFLOW.md; không truy cập E. Staging và plan này ở RouteRecorder/VisualMaps trong workspace Codex. Không đổi Warehouse/OMS. Yêu cầu người dùng đã cho phép sửa, build và chép Samsung; không hỏi lại các lựa chọn đã chốt. Không tự nhận model đã đổi; người dùng chọn model/effort ở UI.
-
-THỰC HIỆN TUẦN TỰ:
-1. Đọc RELEASE-0.2.1/QA nếu có và code owner đúng mốc. Báo current state từ file thực tế; không dùng plan làm chứng cứ đã chạy.
-2. Mỗi lần chỉ một lát cắt: contract -> implement -> focused tests -> compile -> fresh UI screenshot nếu chạm UI -> update checklist. Dùng rg tìm phạm vi; không tải hết repo/history.
-3. M1/M2/M3 chỉ đóng khi API, tọa độ, trạng thái async và UI fixture đã kiểm. Đầu vào giả chỉ ghi synthetic. Không bỏ CanNavigate để làm nút chạy.
-4. Với M4, trước tiên phân tích ZIP phòng thật và calibration. Lập báo cáo missing evidence, rồi triển khai một tầng geometry. Không dùng floor preview thay chứng minh full-body clearance. Nếu không có depth, đừng hứa tránh mọi vật.
-5. Tiêu chí logic: đường thẳng không tự rẽ; waypoint mật độ khác không đổi lookahead; turn không nối tắt; off-route người thật không bị kéo lên centerline; hai bản map/revision không trộn; QR không sinh pose giả; object box chỉ trên ảnh đã infer.
-6. Khi build, giữ package/signature/data, restore PlayerSettings/scene; không mở project thứ hai khi Unity đang dùng. Chỉ chép APK version mới, hash/check đọc lại; chưa có máy thì báo chính xác.
-7. Sau mỗi mốc ghi ngắn: files, command/result, evidence path, chưa kiểm thực địa, mốc tiếp. Không rerun toàn bộ review không liên quan. Tiếp tục đến mốc đã được giao, không dừng ở lời hứa.
-
-ĐẦU RA KHI HẾT CONTEXT: Current task; Completed with evidence; Current files; Exact next command; Remaining risks. Dùng plan index thay lặp lại toàn bộ chat. GPT-6.1 High nên giữ contract/QA liên mốc; model ít token hơn nhận đúng một mốc + test acceptance, không tự mở rộng kiến trúc.
-
 ## Nguồn nghiên cứu chính thức
 
 - https://colmap.github.io/tutorial.html — sparse SfM và dense MVS là hai bước khác nhau.
@@ -75,5 +60,3 @@ THỰC HIỆN TUẦN TỰ:
 - https://developers.google.com/ar/develop/java/depth/raw-depth — depth thưa + confidence, yêu cầu chuyển động và kiểm timestamp.
 - https://docs.unity3d.com/Packages/com.unity.xr.arfoundation@6.4/manual/features/device-tracking.html — XROrigin/session/world space.
 - https://www.open3d.org/docs/latest/tutorial/t_reconstruction_system/integration.html — TSDF tích hợp depth với pose đã biết, không tự suy geometry từ ảnh bất kỳ.
-
-Tự rà prompt: rõ scope/revision/đơn vị/nguồn pose, đường đi và vật phẩm tách đúng trách nhiệm, có dữ liệu lỗi/unknown, có gate thiết bị thật và mốc tương lai. Mức chất lượng được đánh giá qua code/evidence; tên model không thay được nghiệm thu.

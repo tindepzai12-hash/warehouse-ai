@@ -1,4 +1,4 @@
-# JarVis Maps 0.2 — kế hoạch và prompt triển khai
+# JarVis Maps 0.2 — kế hoạch triển khai
 
 Ngày 25/10/2026. Yêu cầu mới thay phạm vi một map bằng thư viện nhiều map. Giữ REDESIGN-MAP-FIRST.md làm yêu cầu hình học, nhưng không giữ giới hạn một map của tài liệu đó.
 
@@ -18,7 +18,7 @@ Ngày 25/10/2026. Yêu cầu mới thay phạm vi một map bằng thư viện n
 - Không dịch vụ trả phí, không upload ảnh lên Internet, không cài Torch/CUDA hàng GB, không xóa dữ liệu cũ, không sử dụng E.
 
 ## Kế hoạch theo mốc
-1. Audit owner và API, viết hợp đồng/prompt/tiêu chí nghiệm thu. Hoàn tất trước khi sửa runtime.
+1. Audit owner và API, viết hợp đồng dữ liệu và tiêu chí nghiệm thu. Hoàn tất trước khi sửa runtime.
 2. Thư viện nhiều map và revision, nhập ZIP cục bộ/HTTP, cách ly lỗi, endpoint chọn đúng map. Kiểm thử lưu và khởi động lại.
 3. Capture phòng độc lập A/B, lưu checkpoint, danh sách lượt chụp, xuất/gửi lại; bổ sung Raw Depth/confidence có metadata nếu runtime cung cấp.
 4. PC phân tích: map định vị, lớp hình học có unknown, kiểm tra hành lang, sơ đồ nhìn từ trên; nhận diện đồ vật bằng model thật.
@@ -26,7 +26,7 @@ Ngày 25/10/2026. Yêu cầu mới thay phạm vi một map bằng thư viện n
 6. Kiểm thử unit/API/archive/geometry/model thật, Unity compile và UI hai tỷ lệ, APK ký/version. Không xem build là kiểm thử camera.
 7. Samsung nghiệm thu: depth/pose thực, hai phòng khác nhau, export/import offline, chọn đúng map, vật cản/tường, mở lại app và mất mạng. Thiếu thiết bị/dữ liệu thì báo rõ, không bàn giao như bản đã dùng ổn.
 
-## Prompt thực thi
+## Trạng thái triển khai
 
 ### Trạng thái sau triển khai nguồn 0.2.0
 - Mốc 1–2: đã có hợp đồng và thư viện nhiều map/ID/revision, nhập ZIP/rename; unit/API kiểm tra hai map và khởi động lại đạt.
@@ -37,7 +37,7 @@ Ngày 25/10/2026. Yêu cầu mới thay phạm vi một map bằng thư viện n
 
 ### Hợp đồng triển khai
 
-Bạn đang sửa module VisualMaps của dự án Unity Android JarVis hiện có, không tạo một app demo giả dữ liệu. Đọc AGENTS.md/CODEX_CONTEXT.md, giữ thay đổi không liên quan và không truy cập E. Dùng staging hiện có để sửa và kiểm thử trước khi đưa vào D. Giữ package com.teep.jarvismaps và chữ ký debug hiện có để không mất dữ liệu khi nâng bản; bump version/code. Không bật Play làm backend khác chạy, không đổi thiết lập máy hoặc firewall.
+Module VisualMaps sử dụng mã nguồn Unity Android hiện có. Package `com.teep.jarvismaps` và chữ ký được giữ ổn định khi nâng phiên bản để bảo toàn dữ liệu.
 
 Thực hiện một pipeline dữ liệu có thể kiểm tra được, không chỉ trình diễn mũi tên:
 
@@ -75,7 +75,7 @@ Thực hiện một pipeline dữ liệu có thể kiểm tra được, không c
 - Sau chỉnh code: compile, UI hai tỷ lệ, báo console mới, build và kiểm APK/signature. Không xoá legacy không rõ tham chiếu.
 - Nghiệm thu thật riêng: không tự nói đã cài/đi thử Samsung khi ADB chưa nhận; không dùng synthetic làm số đo độ chính xác phòng. Bàn giao rõ phần đã chạy, phần chưa xác nhận và dữ liệu cần người dùng thu.
 
-## Tự rà soát prompt trước triển khai
+## Tiêu chí rà soát trước triển khai
 - Đã giải quyết phụ thuộc vòng: capture phòng không cần route, có thể xuất trước khi server dựng.
 - Nhiều map dùng ID tường minh, không map ngầm toàn cục.
 - Không đồng nhất object recognition, localization và obstacle geometry.

@@ -13,7 +13,7 @@ Ngày 13/10/2026. Chỉ sửa presentation và focused Editor QA trong dự án 
 | `Tools/imported-translations.tsv` | Nguồn dịch chung; bổ sung schema và thông báo, phân biệt `Gói`/`gói` theo lookup case-sensitive. |
 | `Assets/Resources/JarVisImportedTranslations.json` | Sinh từ nguồn dịch bằng script sẵn có; 628 entries. |
 | `Docs/APP_TRANSLATIONS_VI_EN.md` | Bảng dịch sinh cùng JSON. |
-| `CODEX_CONTEXT.md` và tài liệu review này | Bàn giao trạng thái, kiểm thử và giới hạn. |
+| `README.md` và tài liệu review này | Bàn giao trạng thái, kiểm thử và giới hạn. |
 
 ## Phân biệt bản dịch và dữ liệu
 

@@ -30,7 +30,7 @@
     600.0
   ],
   "axisPolicy": "Horizontal tabletop at approved centre.Y; TL/TR/BR/BL averaged opposite edges projected to XZ, Gram-Schmidt right then down in RH (Unity z negated); normal=right cross down; visible front local camera z<0",
-  "originPolicy": "Map revision 2: owner requested Navigation Target A on orange computer desk; historic A XZ and current registered scan surface; exact paper-centre acceptance pending",
+  "originPolicy": "Map revision 2: Navigation Target A on orange computer desk; historic A XZ and current registered scan surface; exact paper-centre acceptance pending",
   "scalePolicy": "Full printed card width exactly 0.200 m, height 0.240 m; QR is NOT 0.200 m; scan edge lengths do not set scale",
   "reviewCardWidthMetres": 0.20016571487409193,
   "reviewCardHeightMetres": 0.24351997933107306,

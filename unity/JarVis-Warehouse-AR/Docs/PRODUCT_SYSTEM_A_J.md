@@ -8,7 +8,7 @@ Phạm vi lượt này: audit mã nguồn liên quan, đối chiếu nguồn ch�
 
 | Thành phần | Đã có trong mã nguồn | Thiếu / giới hạn | Bằng chứng |
 |---|---|---|---|
-| Unity | uGUI/TMP, viewport 412×915, font Be Vietnam Pro; điều hướng, scanner và session OMS | Form động và nghiệp vụ đăng ký sản phẩm mới chưa có ở luồng native hiện tại | `E:/unity of teep/JarVis-Warehouse-AR/CODEX_CONTEXT.md:3`; `Assets/JarVis/Scripts/Backend/OmsMobileApi.cs:326` |
+| Unity | uGUI/TMP, viewport 412×915, font Be Vietnam Pro; điều hướng, scanner và session OMS | Form động và nghiệp vụ đăng ký sản phẩm mới chưa có ở luồng native hiện tại | `E:/unity of teep/JarVis-Warehouse-AR/README.md:3`; `Assets/JarVis/Scripts/Backend/OmsMobileApi.cs:326` |
 | Sản phẩm | UUID `id`, SKU duy nhất không phân biệt hoa thường, barcode duy nhất, tên, unit, lot_tracking_required | Chưa có category/template/brand/thuộc tính, product family, expiry policy, mã tự cấp hoặc fingerprint | `E:/warehouse-ai/oms/schema.sql:52`; `E:/warehouse-ai/oms/store.js:380` |
 | SKU / barcode | Một bản ghi oms_products tương ứng một mặt hàng quản lý tồn. Barcode là giá trị của sản phẩm đó | Chưa có barcode-record riêng, alias, symbology hoặc provenance. Không có bằng chứng barcode hiện đại diện từng đơn vị vật lý | `E:/warehouse-ai/oms/schema.sql:52`; `E:/warehouse-ai/oms/store.js:362` |
 | Lô | Nhiều lô theo product_id; unique(product_id,lot_code); có manufacture_date và expiry_date | POST /lots hiện nhận expiryDate nhưng không nhận manufactureDate; store cũng không ghi NSX trong createLot. Regex ngày chưa đủ kiểm tra ngày lịch | `E:/warehouse-ai/oms/schema.sql:68`; `E:/warehouse-ai/oms/routes.js:337`; `E:/warehouse-ai/oms/store.js:407` |
@@ -28,7 +28,7 @@ Các đường dẫn `Assets/...` thuộc `E:/unity of teep/JarVis-Warehouse-AR/
 
 ## B. Product Requirement Analysis — xung đột và quyết định
 
-1. **Chất tẩy rửa:** yêu cầu trước nằm trong Gia dụng; master prompt mới đặt trong Khác. Prototype mới thể hiện **Khác → Chất tẩy rửa**, nhưng đây là thay đổi tổ chức cần chủ dự án duyệt, chưa chuyển dữ liệu cũ.
+1. **Chất tẩy rửa:** yêu cầu trước nằm trong Gia dụng; prototype mới đặt trong Khác. Prototype mới thể hiện **Khác → Chất tẩy rửa**, nhưng đây là thay đổi tổ chức cần chủ dự án duyệt, chưa chuyển dữ liệu cũ.
 2. **Quần áo → Thời trang**, Gia dụng giữ dụng cụ và thiết bị. Đủ năm nhóm mới; giày có EU 35–46, không dùng S/M/L và không tự chuyển US/UK.
 3. **Số lượng:** giữ ô theo yêu cầu, đặt tên Số lượng dự kiến nhận. Nó thuộc receipt draft, không phải Product/SKU và không là số tem. Chỉ confirm receiving mới cập nhật tồn. Đăng ký-only có thể không tạo phiếu nhận. Đây là phương án cần duyệt để tránh nhân viên tưởng lưu SKU là nhập hàng.
 4. **NSX/HSD:** đặt ở vùng Lô của lần nhận này, chỉ khi người dùng kèm receipt draft và loại hàng phù hợp. Mỗi lô có ngày riêng. Không lưu ngày chung vào SKU. Thiếu nhãn → cần xác minh, không tạo ngày giả. Thời trang/gia dụng thông thường không có date fields, nhưng không tắt lot_tracking_required cũ. Ngoại lệ theo hợp đồng chủ hàng phải cấu hình riêng sau duyệt.
